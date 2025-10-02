@@ -1,0 +1,81 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "Pixel Synth UI/UX Event PPT",
+      "description": "Professional event presentation design with modern UI/UX elements, featuring sleek layouts and engaging visual storytelling for tech events.",
+      "technologies": ["Canva"],
+      "links": {
+        "website": "https://www.canva.com/design/DAGz6BENyC0/5yhe1hcB-UX79FIFOgBWAw/view?utm_content=DAGz6BENyC0&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h8d9317e3b5",
+        "thumbnail": "https://www.canva.com/design/DAGz6BENyC0/5yhe1hcB-UX79FIFOgBWAw/view"
+      },
+      "category": "design"
+    },
+    {
+      "id": 2,
+      "title": "Neon Nexus (Gateways 2025 Brochure)",
+      "description": "Eye-catching event brochure design for Gateways 2025, featuring neon-themed graphics and comprehensive event information layout.",
+      "technologies": ["Canva"],
+      "links": {
+        "website": "https://www.canva.com/design/DAGvaScSCoE/P57ny86rxIze8-vYAv_mMA/view?utm_content=DAGvaScSCoE&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hfb9e853d33",
+        "thumbnail": "https://www.canva.com/design/DAGvaScSCoE/P57ny86rxIze8-vYAv_mMA/view"
+      },
+      "category": "design"
+    },
+    {
+      "id": 3,
+      "title": "Neon Nexus Congrats Poster",
+      "description": "Celebratory congratulations poster with vibrant neon design elements, perfect for event recognition and achievement celebration.",
+      "technologies": ["Canva"],
+      "links": {
+        "website": "https://www.canva.com/design/DAGvaScSCoE/P57ny86rxIze8-vYAv_mMA/view?utm_content=DAGvaScSCoE&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hfb9e853d33",
+        "thumbnail": "https://www.canva.com/design/DAGvaScSCoE/P57ny86rxIze8-vYAv_mMA/view"
+      },
+      "category": "design"
+    },
+    {
+      "id": 4,
+      "title": "Appathon Poster",
+      "description": "Dynamic promotional poster for Appathon event, featuring modern design elements and clear call-to-action for app development competition.",
+      "technologies": ["Canva"],
+      "links": {
+        "website": "https://www.canva.com/design/DAGjdZ9j5JQ/aqeKLaMCI336pIa2TVvTug/view?utm_content=DAGjdZ9j5JQ&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hb9eee2ea0c",
+        "thumbnail": "https://www.canva.com/design/DAGjdZ9j5JQ/aqeKLaMCI336pIa2TVvTug/view"
+      },
+      "category": "design"
+    },
+    {
+      "id": 5,
+      "title": "Alumni Evaluation Poster",
+      "description": "Professional informational poster design for alumni evaluation process, featuring clean layout and clear information hierarchy.",
+      "technologies": ["Canva"],
+      "links": {
+        "website": "https://www.canva.com/design/DAGxKLdW55k/cdkMIDjdD6lIdAgU1aD6mQ/view?utm_content=DAGxKLdW55k&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hef375ae01b",
+        "thumbnail": "https://www.canva.com/design/DAGxKLdW55k/cdkMIDjdD6lIdAgU1aD6mQ/view"
+      },
+      "category": "design"
+    },
+    {
+      "id": 6,
+      "title": "TV Design for Gateways",
+      "description": "Television screen design and digital display graphics for Gateways event, optimized for large screen viewing and event branding.",
+      "technologies": ["Canva"],
+      "links": {
+        "website": "https://www.canva.com/design/DAGywQcxDYA/OCkQBjcD3_0VD57ggusSzg/view?utm_content=DAGywQcxDYA&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=hd458d33e4f",
+        "thumbnail": "https://www.canva.com/design/DAGywQcxDYA/OCkQBjcD3_0VD57ggusSzg/view"
+      },
+      "category": "design"
+    },
+    {
+      "id": 7,
+      "title": "Revelations 2025 Brochure",
+      "description": "Comprehensive event brochure design for Revelations 2025, combining Canva and Figma capabilities for professional layout and visual appeal.",
+      "technologies": ["Canva", "Figma"],
+      "links": {
+        "website": "https://www.canva.com/design/DAGi_YzhiJ4/E-7UyjvxCGO8hj-B_ZebOg/view?utm_content=DAGi_YzhiJ4&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h7b74ca269c",
+        "thumbnail": "https://www.canva.com/design/DAGi_YzhiJ4/E-7UyjvxCGO8hj-B_ZebOg/view"
+      },
+      "category": "design"
+    }
+  ]
+}

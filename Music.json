@@ -1,0 +1,48 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "Music Project 1",
+      "description": "Original music composition showcasing creative sound design and production techniques with professional mixing and mastering.",
+      "technologies": ["Digital Audio Workstation", "Music Production", "Sound Design"],
+      "links": {
+        "website": "https://youtu.be/4h3f6Ad1sSw?si=edTqQX9qjfRcJJOb",
+        "youtube": "https://www.youtube.com/embed/4h3f6Ad1sSw"
+      },
+      "category": "music"
+    },
+    {
+      "id": 2,
+      "title": "Music Project 2",
+      "description": "Dynamic musical piece featuring innovative arrangements and modern production methods with emphasis on melodic composition.",
+      "technologies": ["Audio Engineering", "Music Composition", "Digital Production"],
+      "links": {
+        "website": "https://youtu.be/RYLMqsmdShU?si=rTcehK6JrBi_FDwF",
+        "youtube": "https://www.youtube.com/embed/RYLMqsmdShU"
+      },
+      "category": "music"
+    },
+    {
+      "id": 3,
+      "title": "Music Project 3",
+      "description": "Experimental music track exploring various genres and production styles with creative use of electronic and acoustic elements.",
+      "technologies": ["Multi-track Recording", "Sound Synthesis", "Audio Processing"],
+      "links": {
+        "website": "https://youtu.be/BgpJvr9RUTA?si=ra3ntgTBgCXxZfIw",
+        "youtube": "https://www.youtube.com/embed/BgpJvr9RUTA"
+      },
+      "category": "music"
+    },
+    {
+      "id": 4,
+      "title": "Music Project 4",
+      "description": "Contemporary music production showcasing advanced techniques in rhythm, harmony, and sonic texture with professional studio quality.",
+      "technologies": ["Studio Recording", "Music Arrangement", "Post-Production"],
+      "links": {
+        "website": "https://youtu.be/xkeZfeN8IX8?si=bevplZvq8GEko8he",
+        "youtube": "https://www.youtube.com/embed/xkeZfeN8IX8"
+      },
+      "category": "music"
+    }
+  ]
+}

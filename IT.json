@@ -1,0 +1,59 @@
+{
+  "projects": [
+    {
+      "title": "Amal's College Website",
+      "image": "COLLEGE LOGO.svg",
+      "alt": "Amal's College Website",
+      "description": "Developed a full-stack MERN website with Home, About, and API-driven Library Section. Implemented secure login/signup for students, faculty, and candidates. Added geolocation-based features for enhanced accessibility and dynamic content.",
+      "technologies": ["ReactJS", "Express", "NodeJS", "MongoDB"],
+      "links": {
+        "website": "https://2447206amaljyothi.github.io/WSD-LAB-EXERCISE/main.html",
+        "github": "#"
+      }
+    },
+    {
+      "title": "Project Idea Recommendation System",
+      "image": "IDEATOR.svg",
+      "alt": "Project Idea Recommendation System",
+      "description": "Created a web app that suggests project ideas based on user preferences. Used JavaScript for real-time filtering and personalized recommendations. Designed a responsive and user-friendly interface with smooth interactions.",
+      "technologies": ["HTML", "CSS", "JavaScript", "Firebase"],
+      "links": {
+        "website": "https://ideator-the-idea-generator.netlify.app/",
+        "github": "#"
+      }
+    },
+    {
+      "title": "MultiVend Microservices E-commerce Platform",
+      "image": "SAFE WALK.svg",
+      "alt": "MultiVend E-commerce Platform",
+      "description": "Created a working multi-vendor e-commerce system with separate services. Built role-based dashboards for buyers, sellers, and admins with dynamic React UI. Orchestrated all services with Docker Compose. Implemented REST API communication between microservices.",
+      "technologies": ["React", "Express", "NodeJS", "MongoDB", "Docker"],
+      "links": {
+        "website": "#",
+        "github": "#"
+      }
+    },
+    {
+      "title": "Vidhya Sathi",
+      "image": "SUDOKKU SOLVER.svg",
+      "alt": "Vidhya Sathi AI Teaching Assistant",
+      "description": "Building an AI-powered teaching assistant for multi-grade classrooms. Supports content generation, worksheets, and visuals in regional languages. Uses Google Cloud APIs and Gemini for NLP and content localization.",
+      "technologies": ["NextJS", "NodeJS", "Firebase", "Google Cloud API"],
+      "links": {
+        "website": "#",
+        "github": "#"
+      }
+    },
+    {
+      "title": "Stay Safe - 2D Game",
+      "image": "Stay Safe.svg",
+      "alt": "Stay Safe Game",
+      "description": "A 2D survival game where players navigate a syringe-like rocket to avoid viruses using smooth physics-based controls. Developed in Unity & C# with real-time scoring and animations.",
+      "technologies": ["Unity", "C#"],
+      "links": {
+        "website": "#",
+        "github": "#"
+      }
+    }
+  ]
+}

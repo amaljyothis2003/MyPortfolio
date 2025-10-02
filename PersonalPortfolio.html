@@ -1,0 +1,5289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+    <title>Amal Jyothi S</title>
+    <style>
+        /* Advanced Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 25%, #000a1a 50%, #001a33 75%, #0a0a0a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease-out;
+            overflow: hidden;
+        }
+
+        .loading-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 204, 255, 0.1) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .loading-content {
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100vh;
+        }
+
+        .loading-text {
+            font-size: clamp(4rem, 8vw, 8rem);
+            font-weight: 900;
+            letter-spacing: 0.2em;
+            color: transparent;
+            background: linear-gradient(45deg, #00ccff, #0099cc, #00ffcc, #0066ff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+            animation: gradientText 3s ease-in-out infinite;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .loading-text::before {
+            content: 'LOADING';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('images/hero.jpg') center/cover;
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            z-index: 2;
+            mask: linear-gradient(90deg, transparent 0%, black 20%, black 80%, transparent 100%);
+            -webkit-mask: linear-gradient(90deg, transparent 0%, black 20%, black 80%, transparent 100%);
+            animation: maskSlide 2s ease-in-out infinite, imageMove 4s ease-in-out infinite;
+        }
+
+        .name-text {
+            font-size: clamp(3rem, 6vw, 6rem);
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            color: #00ccff;
+            text-shadow: 0 0 30px #00ccff;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 1s ease-out;
+            margin: 0;
+            line-height: 1;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            white-space: nowrap;
+        }
+
+        .name-text.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .name-text.zoom-out {
+            transform: translate(-50%, -50%) scale(20);
+            opacity: 0;
+            transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .scroll-hint {
+            position: fixed;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(0, 204, 255, 0.7);
+            font-size: 1rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            animation: bounce 2s ease-in-out infinite;
+            z-index: 10000;
+        }
+
+        .scroll-hint.show {
+            opacity: 1;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        @keyframes gradientText {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes maskSlide {
+            0% { 
+                mask-position: -100% 0;
+                -webkit-mask-position: -100% 0;
+            }
+            50% { 
+                mask-position: 100% 0;
+                -webkit-mask-position: 100% 0;
+            }
+            100% { 
+                mask-position: 200% 0;
+                -webkit-mask-position: 200% 0;
+            }
+        }
+
+        @keyframes imageMove {
+            0% { 
+                background-position: 0% 50%;
+            }
+            25% { 
+                background-position: 100% 25%;
+            }
+            50% { 
+                background-position: 50% 75%;
+            }
+            75% { 
+                background-position: 25% 25%;
+            }
+            100% { 
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Mobile responsive adjustments for loading screen */
+        @media (max-width: 768px) {
+            .loading-text {
+                font-size: clamp(2.5rem, 10vw, 4rem);
+                letter-spacing: 0.1em;
+            }
+            
+            .name-text {
+                font-size: clamp(2rem, 8vw, 3.5rem);
+                letter-spacing: 0.05em;
+            }
+            
+            .scroll-hint {
+                bottom: 30px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .loading-text {
+                font-size: clamp(2rem, 12vw, 3rem);
+            }
+            
+            .name-text {
+                font-size: clamp(1.5rem, 10vw, 2.5rem);
+            }
+        }
+
+        .loading-screen.phase-2 .loading-text {
+            opacity: 0;
+            transform: translateY(-50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .loading-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 2s ease-out;
+        }
+
+        /* Main content initially hidden */
+        .main-content {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .main-content.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .main-content.show .hero {
+            animation: heroEntrance 1.2s ease-out 0.3s both;
+        }
+
+        @keyframes heroEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Enhanced Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-down {
+            opacity: 0;
+            transform: translateY(-50px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .fade-in-down.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .rotate-in {
+            opacity: 0;
+            transform: rotate(-10deg) scale(0.9);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .rotate-in.visible {
+            opacity: 1;
+            transform: rotate(0deg) scale(1);
+        }
+
+        .slide-in-up {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .slide-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .zoom-in {
+            opacity: 0;
+            transform: scale(0.6);
+            transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+        }
+
+        .zoom-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .flip-in {
+            opacity: 0;
+            transform: rotateY(-90deg);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        .flip-in.visible {
+            opacity: 1;
+            transform: rotateY(0deg);
+        }
+
+        /* Staggered animations for groups */
+        .stagger-animation {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .stagger-animation.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delayed animations */
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+        .delay-400 { transition-delay: 0.4s; }
+        .delay-500 { transition-delay: 0.5s; }
+        .delay-600 { transition-delay: 0.6s; }
+        .delay-700 { transition-delay: 0.7s; }
+        .delay-800 { transition-delay: 0.8s; }
+
+        /* Scroll progress indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(0, 204, 255, 0.2);
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+
+        .scroll-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00ccff, #00fff7);
+            width: 0%;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 10px #00ccff;
+        }
+
+        /* Enhanced scroll indicators */
+        .section-indicator {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .section-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .section-dot:hover {
+            background: rgba(0, 204, 255, 0.7);
+            transform: scale(1.2);
+        }
+
+        .section-dot.active {
+            background: #00ccff;
+            box-shadow: 0 0 15px #00ccff;
+        }
+
+        .section-dot::after {
+            content: attr(data-section);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .section-dot:hover::after {
+            opacity: 1;
+        }
+
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00ccff, #0099cc);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 204, 255, 0.4);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0, 204, 255, 0.6);
+        }
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0033 25%, #000a1a 50%, #001a33 75%, #0a0a0a 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 0;
+            margin: 0;
+            overflow-x: hidden;
+            position: relative;
+            scroll-behavior: smooth;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Animated background particles */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #00ccff, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(0, 255, 247, 0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #00ccff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(0, 255, 247, 0.6), transparent),
+                radial-gradient(2px 2px at 160px 30px, #00ccff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: float 20s linear infinite;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0px, 0px); }
+            33% { transform: translate(30px, -30px); }
+            66% { transform: translate(-20px, 20px); }
+            100% { transform: translate(0px, 0px); }
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            background: rgba(0, 0, 0, 0.4); /* Transparent black */
+            backdrop-filter: blur(10px); /* Glass effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari support */
+            box-shadow: 0 0 15px rgba(0, 170, 255, 0.7); /* Blue neon glow */
+            border: 1px solid rgba(0, 170, 255, 0.3); /* Subtle border */
+            padding: 10px 20px;
+            top: 0;
+            z-index: 1000;
+            border-radius: 10px;
+            color: #ffffff;
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px #00ccff; /* Glow effect */
+            margin-left: 50px;
+            transition: font-size 0.3s;
+            white-space: nowrap;
+        }
+
+        .navbar-brand span{
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 0 0 2px #00ccff; /* Glow effect */
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-brand,
+            .navbar-brand span {
+                font-size: 1.5rem;
+                margin-left: 20px;
+            }
+        }
+        @media (max-width: 767.98px) {
+            .navbar-brand,
+            .navbar-brand span {
+                font-size: 1.2rem;
+                margin-left: 10px;
+            }
+        }
+        @media (max-width: 575.98px) {
+            .navbar-brand,
+            .navbar-brand span {
+                font-size: 1rem;
+                margin-left: 5px;
+            }
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='rgba(255, 255, 255, 1)' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        }
+        .navbar-nav .nav-link {
+            color: #00ccff !important; /* Neon blue text */
+            transition: color 0.3s ease;
+            font-size: 1.0rem;
+            font-weight: bold;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #ffffff !important; /* White on hover */
+            text-shadow: 0 0 10px #00ccff; /* Glow on hover */
+        }
+
+        .links {
+            margin-left: auto;
+        }
+
+        .links .nav-link {
+            margin-right: 50px;
+            margin-bottom: 15px;
+            margin-top: 15px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 50px;
+            z-index: 1;
+            background-color: rgba(3, 0, 34, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            backdrop-filter: blur(4px);
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+            border-radius: 20px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 120%;
+            height: 120%;
+            background-image: 
+                radial-gradient(2px 2px at 40px 60px, rgba(0, 204, 255, 0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(0, 255, 247, 0.6), transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(0, 204, 255, 0.4), transparent),
+                radial-gradient(2px 2px at 160px 30px, rgba(0, 255, 247, 0.7), transparent),
+                radial-gradient(1px 1px at 200px 90px, rgba(0, 204, 255, 0.5), transparent);
+            background-repeat: repeat;
+            background-size: 250px 150px;
+            animation: heroParticles 25s linear infinite;
+            opacity: 0.6;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes heroParticles {
+            0% { transform: translate(0px, 0px) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+            100% { transform: translate(0px, 0px) rotate(360deg); }
+        }
+
+        /* Floating triangles throughout hero section */
+        .hero-triangle {
+            position: absolute;
+            background: transparent;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-triangle-1 {
+            top: 10%;
+            left: 15%;
+            width: 60px;
+            height: 60px;
+            border: 2px solid #00ccff;
+            box-shadow: 0 0 15px #00ccff;
+            filter: drop-shadow(0 0 8px #00ccff);
+            animation: floatTriangle1 12s ease-in-out infinite;
+        }
+
+        .hero-triangle-2 {
+            top: 20%;
+            right: 20%;
+            width: 80px;
+            height: 80px;
+            border: 2px solid #00fff7;
+            box-shadow: 0 0 18px #00fff7;
+            filter: drop-shadow(0 0 10px #00fff7);
+            animation: floatTriangle2 15s ease-in-out infinite;
+        }
+
+        .hero-triangle-3 {
+            bottom: 25%;
+            left: 10%;
+            width: 45px;
+            height: 45px;
+            border: 1.5px solid #ff6b6b;
+            box-shadow: 0 0 12px #ff6b6b;
+            filter: drop-shadow(0 0 6px #ff6b6b);
+            animation: floatTriangle3 18s ease-in-out infinite;
+        }
+
+        .hero-triangle-4 {
+            bottom: 15%;
+            right: 15%;
+            width: 70px;
+            height: 70px;
+            border: 2px solid #4ecdc4;
+            box-shadow: 0 0 16px #4ecdc4;
+            filter: drop-shadow(0 0 9px #4ecdc4);
+            animation: floatTriangle4 14s ease-in-out infinite;
+        }
+
+        .hero-triangle-5 {
+            top: 35%;
+            left: 5%;
+            width: 35px;
+            height: 35px;
+            border: 1px solid #ffd93d;
+            box-shadow: 0 0 10px #ffd93d;
+            filter: drop-shadow(0 0 5px #ffd93d);
+            animation: floatTriangle5 20s ease-in-out infinite;
+        }
+
+        .hero-triangle-6 {
+            top: 60%;
+            right: 8%;
+            width: 55px;
+            height: 55px;
+            border: 1.5px solid #a8e6cf;
+            box-shadow: 0 0 14px #a8e6cf;
+            filter: drop-shadow(0 0 7px #a8e6cf);
+            animation: floatTriangle6 16s ease-in-out infinite;
+        }
+
+        .profile-image {
+            flex: 1 1 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Neon triangular shapes behind profile image */
+        .profile-image::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 10%;
+            width: 120px;
+            height: 120px;
+            background: transparent;
+            border: 3px solid #00ccff;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            transform: rotate(15deg);
+            animation: neonShape1 8s ease-in-out infinite;
+            z-index: 1;
+            box-shadow: 0 0 20px #00ccff;
+            filter: drop-shadow(0 0 10px #00ccff);
+        }
+
+        .profile-image::after {
+            content: '';
+            position: absolute;
+            top: 25%;
+            right: 15%;
+            width: 100px;
+            height: 100px;
+            background: transparent;
+            border: 2px solid #00fff7;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            transform: rotate(-25deg);
+            animation: neonShape2 10s ease-in-out infinite reverse;
+            z-index: 1;
+            box-shadow: 0 0 15px #00fff7;
+            filter: drop-shadow(0 0 8px #00fff7);
+        }
+
+        @keyframes neonShape1 {
+            0%, 100% { 
+                transform: rotate(15deg) scale(1);
+                border-color: #00ccff;
+                box-shadow: 0 0 20px #00ccff, inset 0 0 20px rgba(0, 204, 255, 0.1);
+            }
+            25% { 
+                transform: rotate(25deg) scale(1.1);
+                border-color: #0099ff;
+                box-shadow: 0 0 25px #0099ff, inset 0 0 25px rgba(0, 153, 255, 0.15);
+            }
+            50% { 
+                transform: rotate(10deg) scale(0.95);
+                border-color: #00ccff;
+                box-shadow: 0 0 15px #00ccff, inset 0 0 15px rgba(0, 204, 255, 0.1);
+            }
+            75% { 
+                transform: rotate(20deg) scale(1.05);
+                border-color: #33ddff;
+                box-shadow: 0 0 30px #33ddff, inset 0 0 30px rgba(51, 221, 255, 0.2);
+            }
+        }
+
+        @keyframes neonShape2 {
+            0%, 100% { 
+                transform: rotate(-25deg) scale(1);
+                border-color: #00fff7;
+                box-shadow: 0 0 15px #00fff7;
+                filter: drop-shadow(0 0 8px #00fff7);
+            }
+            33% { 
+                transform: rotate(-15deg) scale(1.15);
+                border-color: #66ffff;
+                box-shadow: 0 0 20px #66ffff;
+                filter: drop-shadow(0 0 12px #66ffff);
+            }
+            66% { 
+                transform: rotate(-35deg) scale(0.9);
+                border-color: #00fff7;
+                box-shadow: 0 0 10px #00fff7;
+                filter: drop-shadow(0 0 6px #00fff7);
+            }
+        }
+
+        /* Floating triangle animations */
+        @keyframes floatTriangle1 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.8; }
+            25% { transform: translate(15px, -20px) rotate(90deg); opacity: 1; }
+            50% { transform: translate(-10px, -30px) rotate(180deg); opacity: 0.6; }
+            75% { transform: translate(20px, -10px) rotate(270deg); opacity: 1; }
+        }
+
+        @keyframes floatTriangle2 {
+            0%, 100% { transform: translate(0, 0) rotate(45deg); opacity: 0.7; }
+            30% { transform: translate(-25px, 15px) rotate(135deg); opacity: 1; }
+            60% { transform: translate(10px, 25px) rotate(225deg); opacity: 0.5; }
+            90% { transform: translate(-15px, -20px) rotate(315deg); opacity: 0.9; }
+        }
+
+        @keyframes floatTriangle3 {
+            0%, 100% { transform: translate(0, 0) rotate(30deg); opacity: 0.9; }
+            20% { transform: translate(20px, -15px) rotate(120deg); opacity: 0.6; }
+            40% { transform: translate(-15px, -25px) rotate(210deg); opacity: 1; }
+            60% { transform: translate(25px, 10px) rotate(300deg); opacity: 0.7; }
+            80% { transform: translate(-10px, 20px) rotate(30deg); opacity: 0.8; }
+        }
+
+        @keyframes floatTriangle4 {
+            0%, 100% { transform: translate(0, 0) rotate(-15deg); opacity: 0.8; }
+            25% { transform: translate(-20px, -20px) rotate(75deg); opacity: 0.5; }
+            50% { transform: translate(15px, -15px) rotate(165deg); opacity: 1; }
+            75% { transform: translate(-25px, 10px) rotate(255deg); opacity: 0.7; }
+        }
+
+        @keyframes floatTriangle5 {
+            0%, 100% { transform: translate(0, 0) rotate(60deg); opacity: 0.6; }
+            40% { transform: translate(30px, -10px) rotate(180deg); opacity: 1; }
+            80% { transform: translate(-20px, -30px) rotate(300deg); opacity: 0.4; }
+        }
+
+        @keyframes floatTriangle6 {
+            0%, 100% { transform: translate(0, 0) rotate(-30deg); opacity: 0.7; }
+            35% { transform: translate(-15px, 20px) rotate(90deg); opacity: 0.9; }
+            70% { transform: translate(20px, -25px) rotate(210deg); opacity: 0.5; }
+        }
+
+        @keyframes projectsParticles {
+            0% { transform: translate(0px, 0px) rotate(0deg); }
+            25% { transform: translate(-20px, -40px) rotate(90deg); }
+            50% { transform: translate(40px, 20px) rotate(180deg); }
+            75% { transform: translate(-30px, 30px) rotate(270deg); }
+            100% { transform: translate(0px, 0px) rotate(360deg); }
+        }
+
+        /* Projects floating triangles */
+        .projects-triangle {
+            position: absolute;
+            background: transparent;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .projects-triangle-1 {
+            top: 8%;
+            left: 12%;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #ff6b6b;
+            box-shadow: 0 0 15px #ff6b6b;
+            filter: drop-shadow(0 0 8px #ff6b6b);
+            animation: projectsFloat1 14s ease-in-out infinite;
+        }
+
+        .projects-triangle-2 {
+            top: 15%;
+            right: 18%;
+            width: 65px;
+            height: 65px;
+            border: 2px solid #4ecdc4;
+            box-shadow: 0 0 18px #4ecdc4;
+            filter: drop-shadow(0 0 10px #4ecdc4);
+            animation: projectsFloat2 16s ease-in-out infinite;
+        }
+
+        .projects-triangle-3 {
+            bottom: 20%;
+            left: 8%;
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid #ffd93d;
+            box-shadow: 0 0 12px #ffd93d;
+            filter: drop-shadow(0 0 6px #ffd93d);
+            animation: projectsFloat3 19s ease-in-out infinite;
+        }
+
+        .projects-triangle-4 {
+            bottom: 12%;
+            right: 12%;
+            width: 55px;
+            height: 55px;
+            border: 2px solid #a8e6cf;
+            box-shadow: 0 0 16px #a8e6cf;
+            filter: drop-shadow(0 0 9px #a8e6cf);
+            animation: projectsFloat4 13s ease-in-out infinite;
+        }
+
+        .projects-triangle-5 {
+            top: 40%;
+            left: 3%;
+            width: 30px;
+            height: 30px;
+            border: 1px solid #00ccff;
+            box-shadow: 0 0 10px #00ccff;
+            filter: drop-shadow(0 0 5px #00ccff);
+            animation: projectsFloat5 21s ease-in-out infinite;
+        }
+
+        .projects-triangle-6 {
+            top: 65%;
+            right: 5%;
+            width: 45px;
+            height: 45px;
+            border: 1.5px solid #00fff7;
+            box-shadow: 0 0 14px #00fff7;
+            filter: drop-shadow(0 0 7px #00fff7);
+            animation: projectsFloat6 17s ease-in-out infinite;
+        }
+
+        @keyframes projectsFloat1 {
+            0%, 100% { transform: translate(0, 0) rotate(20deg); opacity: 0.8; }
+            25% { transform: translate(20px, -15px) rotate(110deg); opacity: 1; }
+            50% { transform: translate(-15px, -25px) rotate(200deg); opacity: 0.6; }
+            75% { transform: translate(25px, 15px) rotate(290deg); opacity: 0.9; }
+        }
+
+        @keyframes projectsFloat2 {
+            0%, 100% { transform: translate(0, 0) rotate(-10deg); opacity: 0.7; }
+            30% { transform: translate(-20px, 20px) rotate(80deg); opacity: 1; }
+            60% { transform: translate(15px, 30px) rotate(170deg); opacity: 0.5; }
+            90% { transform: translate(-25px, -10px) rotate(260deg); opacity: 0.8; }
+        }
+
+        @keyframes projectsFloat3 {
+            0%, 100% { transform: translate(0, 0) rotate(45deg); opacity: 0.9; }
+            40% { transform: translate(30px, -20px) rotate(165deg); opacity: 0.6; }
+            80% { transform: translate(-20px, -35px) rotate(285deg); opacity: 1; }
+        }
+
+        @keyframes projectsFloat4 {
+            0%, 100% { transform: translate(0, 0) rotate(-20deg); opacity: 0.8; }
+            33% { transform: translate(-15px, -30px) rotate(100deg); opacity: 0.5; }
+            66% { transform: translate(20px, -15px) rotate(220deg); opacity: 1; }
+        }
+
+        @keyframes projectsFloat5 {
+            0%, 100% { transform: translate(0, 0) rotate(70deg); opacity: 0.6; }
+            50% { transform: translate(35px, -25px) rotate(250deg); opacity: 1; }
+        }
+
+        @keyframes projectsFloat6 {
+            0%, 100% { transform: translate(0, 0) rotate(-40deg); opacity: 0.7; }
+            35% { transform: translate(-25px, 25px) rotate(80deg); opacity: 0.9; }
+            70% { transform: translate(30px, -20px) rotate(200deg); opacity: 0.4; }
+        }
+
+        @keyframes contactParticles {
+            0% { transform: translate(0px, 0px) rotate(0deg); }
+            25% { transform: translate(25px, -35px) rotate(90deg); }
+            50% { transform: translate(-35px, 25px) rotate(180deg); }
+            75% { transform: translate(35px, 35px) rotate(270deg); }
+            100% { transform: translate(0px, 0px) rotate(360deg); }
+        }
+
+        /* Contact floating triangles */
+        .contact-triangle {
+            position: absolute;
+            background: transparent;
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .contact-triangle-1 {
+            top: 12%;
+            left: 8%;
+            width: 45px;
+            height: 45px;
+            border: 2px solid #a8e6cf;
+            box-shadow: 0 0 15px #a8e6cf;
+            filter: drop-shadow(0 0 8px #a8e6cf);
+            animation: contactFloat1 16s ease-in-out infinite;
+        }
+
+        .contact-triangle-2 {
+            top: 18%;
+            right: 12%;
+            width: 60px;
+            height: 60px;
+            border: 2px solid #ffd93d;
+            box-shadow: 0 0 18px #ffd93d;
+            filter: drop-shadow(0 0 10px #ffd93d);
+            animation: contactFloat2 18s ease-in-out infinite;
+        }
+
+        .contact-triangle-3 {
+            bottom: 22%;
+            left: 6%;
+            width: 35px;
+            height: 35px;
+            border: 1.5px solid #ff6b6b;
+            box-shadow: 0 0 12px #ff6b6b;
+            filter: drop-shadow(0 0 6px #ff6b6b);
+            animation: contactFloat3 20s ease-in-out infinite;
+        }
+
+        .contact-triangle-4 {
+            bottom: 15%;
+            right: 10%;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #4ecdc4;
+            box-shadow: 0 0 16px #4ecdc4;
+            filter: drop-shadow(0 0 9px #4ecdc4);
+            animation: contactFloat4 15s ease-in-out infinite;
+        }
+
+        .contact-triangle-5 {
+            top: 45%;
+            left: 2%;
+            width: 25px;
+            height: 25px;
+            border: 1px solid #00fff7;
+            box-shadow: 0 0 10px #00fff7;
+            filter: drop-shadow(0 0 5px #00fff7);
+            animation: contactFloat5 22s ease-in-out infinite;
+        }
+
+        .contact-triangle-6 {
+            top: 70%;
+            right: 4%;
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid #00ccff;
+            box-shadow: 0 0 14px #00ccff;
+            filter: drop-shadow(0 0 7px #00ccff);
+            animation: contactFloat6 19s ease-in-out infinite;
+        }
+
+        @keyframes contactFloat1 {
+            0%, 100% { transform: translate(0, 0) rotate(25deg); opacity: 0.8; }
+            25% { transform: translate(18px, -25px) rotate(115deg); opacity: 1; }
+            50% { transform: translate(-20px, -15px) rotate(205deg); opacity: 0.6; }
+            75% { transform: translate(22px, 20px) rotate(295deg); opacity: 0.9; }
+        }
+
+        @keyframes contactFloat2 {
+            0%, 100% { transform: translate(0, 0) rotate(-15deg); opacity: 0.7; }
+            30% { transform: translate(-22px, 18px) rotate(75deg); opacity: 1; }
+            60% { transform: translate(18px, 28px) rotate(165deg); opacity: 0.5; }
+            90% { transform: translate(-28px, -12px) rotate(255deg); opacity: 0.8; }
+        }
+
+        @keyframes contactFloat3 {
+            0%, 100% { transform: translate(0, 0) rotate(50deg); opacity: 0.9; }
+            40% { transform: translate(28px, -18px) rotate(170deg); opacity: 0.6; }
+            80% { transform: translate(-18px, -32px) rotate(290deg); opacity: 1; }
+        }
+
+        @keyframes contactFloat4 {
+            0%, 100% { transform: translate(0, 0) rotate(-25deg); opacity: 0.8; }
+            33% { transform: translate(-18px, -28px) rotate(95deg); opacity: 0.5; }
+            66% { transform: translate(22px, -18px) rotate(215deg); opacity: 1; }
+        }
+
+        @keyframes contactFloat5 {
+            0%, 100% { transform: translate(0, 0) rotate(75deg); opacity: 0.6; }
+            50% { transform: translate(32px, -22px) rotate(255deg); opacity: 1; }
+        }
+
+        @keyframes contactFloat6 {
+            0%, 100% { transform: translate(0, 0) rotate(-35deg); opacity: 0.7; }
+            35% { transform: translate(-22px, 22px) rotate(85deg); opacity: 0.9; }
+            70% { transform: translate(28px, -25px) rotate(205deg); opacity: 0.4; }
+        }
+
+        /* Holographic Tab Animations */
+        @keyframes holographicShift {
+            0%, 100% { background-position: 0% 0%; }
+            25% { background-position: 100% 0%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+
+        @keyframes holographicBorder {
+            0%, 100% { background-position: 0% 0%; }
+            33% { background-position: 100% 0%; }
+            66% { background-position: 100% 100%; }
+        }
+
+        @keyframes ringPulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.2; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.4; }
+        }
+
+        /* Notification animations */
+        @keyframes slideInRight {
+            0% { 
+                transform: translateX(100%); 
+                opacity: 0; 
+            }
+            100% { 
+                transform: translateX(0); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes slideOutRight {
+            0% { 
+                transform: translateX(0); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translateX(100%); 
+                opacity: 0; 
+            }
+        }
+
+        @keyframes successPulse {
+            0% { 
+                transform: translate(-50%, -50%) scale(0.8); 
+                opacity: 0; 
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.05); 
+                opacity: 0.9; 
+            }
+            100% { 
+                transform: translate(-50%, -50%) scale(1); 
+                opacity: 1; 
+            }
+        }
+
+        @keyframes fadeOut {
+            0% { 
+                opacity: 1; 
+                transform: translate(-50%, -50%) scale(1); 
+            }
+            100% { 
+                opacity: 0; 
+                transform: translate(-50%, -50%) scale(0.9); 
+            }
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translate(-50px, -50px) rotate(0deg); }
+            100% { transform: translate(50px, 50px) rotate(360deg); }
+        }
+
+        .profile-image .img {
+            width: 95%;
+            height: 95%;
+            min-width: 500px;
+            min-height: 500px;
+            max-width: 800px;
+            max-height: 800px;
+            border-radius: 50%;
+            object-fit: cover;
+            aspect-ratio: 1;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            animation: profileFloat 6s ease-in-out infinite;
+            position: relative;
+            z-index: 3;
+        }
+
+        .profile-image .img:hover {
+            transform: scale(1.1) rotate(5deg);
+            animation-play-state: paused;
+        }
+
+        @keyframes profileFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg);
+            }
+            25% { 
+                transform: translateY(-15px) rotate(2deg);
+            }
+            50% { 
+                transform: translateY(-10px) rotate(0deg);
+            }
+            75% { 
+                transform: translateY(-20px) rotate(-2deg);
+            }
+        }
+
+        .hero-text {
+            flex: 1 1 400px;
+            color: #ffffff;
+            text-shadow: 0 0 2px #00ccff;
+            padding: 20px;
+            width: 50%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-text h1 {
+            color: #00ccff;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-shadow: 0 0 20px #00ccff;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textReveal 1s ease-out 0.5s forwards;
+        }
+
+        .hero-text h2 {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            margin-top: 10px;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(0, 204, 255, 0.5);
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textReveal 1s ease-out 1s forwards;
+        }
+
+        .typewriter-text {
+            position: relative;
+        }
+
+        .typewriter-text::after {
+            content: '|';
+            color: #00ccff;
+            font-weight: bold;
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .hero-text p {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            margin-top: 20px;
+            line-height: 1.7;
+            text-align: justify;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textReveal 1s ease-out 1.5s forwards;
+        }
+
+        @keyframes textReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            align-items: center;
+            margin-top: 20px;
+            gap: 20px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textReveal 1s ease-out 2s forwards;
+        }
+
+        .social-links a {
+            text-decoration: none;
+        }
+
+        .social-links button {
+            background-color: transparent;
+            border: 1px solid #00ccff;
+            border-radius: 50%;
+            color: #00ccff;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .social-links button:hover {
+            transform: scale(1.1);
+            color: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 170, 255, 1);
+        }
+
+        .social-links button {
+            background: transparent;
+            border: 2px solid #00fff7;
+            border-radius: 50%;
+            color: #00fff7;
+            font-size: 2rem;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 16px #00fff7, 0 0 32px #00fff744;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            outline: none;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .social-links button::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            box-shadow: 0 0 32px 8px #00fff766;
+            opacity: 0.5;
+            z-index: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links button::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(0, 255, 247, 0.3);
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+            z-index: 0;
+        }
+        .social-links button i {
+            color: #00fff7;
+            z-index: 1;
+            transition: color 0.2s;
+        }
+        .social-links button:hover, .social-links button:focus {
+            color: #fff;
+            border-color: #00fff7;
+            background: rgba(0,255,247,0.08);
+            box-shadow: 0 0 32px 8px #00fff7, 0 0 64px 16px #00fff744;
+            transform: scale(1.15) translateY(-5px);
+            animation: socialPulse 1.5s ease-in-out infinite;
+        }
+
+        .social-links button:hover::after, .social-links button:focus::after {
+            width: 60px;
+            height: 60px;
+        }
+
+        @keyframes socialPulse {
+            0%, 100% { transform: scale(1.15) translateY(-5px); }
+            50% { transform: scale(1.2) translateY(-8px); }
+        }
+        .social-links button:hover i, .social-links button:focus i {
+            color: #fff;
+            text-shadow: 0 0 12px #00fff7, 0 0 24px #00fff7;
+        }
+        .social-links button:active {
+            transform: scale(0.98);
+            background: rgba(0,255,247,0.18);
+            box-shadow: 0 0 16px #00fff7;
+        }
+
+        @media (max-width: 991.98px) {
+            .social-links {
+                gap: 12px;
+            }
+            .social-links button {
+                font-size: 1.5rem;
+                width: 40px;
+                height: 40px;
+            }
+        }
+        @media (max-width: 767.98px) {
+            .social-links {
+                gap: 8px;
+            }
+            .social-links button {
+                font-size: 1.2rem;
+                width: 32px;
+                height: 32px;
+            }
+        }
+        @media (max-width: 575.98px) {
+            .social-links {
+                gap: 6px;
+            }
+            .social-links button {
+                font-size: 1rem;
+                width: 28px;
+                height: 28px;
+            }
+        }
+
+        /* About Section */
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            padding: 80px;
+            background-color: rgba(6, 0, 72, 0.4);
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow: 0 0 20px rgba(0, 170, 255, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            backdrop-filter: blur(4px);
+            background-color: rgba(0, 0, 0, 0.3);
+            z-index: -1;
+            border-radius: 20px;
+        }
+
+
+
+        .about-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 170, 255, 1);
+        }
+
+        .about {
+            flex: 1 1 400px;
+            color: #ffffff;
+            text-shadow: 0 0 2px #00ccff;
+            padding: 20px;
+            width: 50%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about h1, .projects h1, .container h1 {
+            color: #ffffff;
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            text-shadow: 0 0 20px rgba(0, 204, 255, 0.8);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .about h1 {
+            opacity: 0;
+            transform: translateX(-50px);
+            animation: aboutTextReveal 1s ease-out 0.3s forwards;
+        }
+
+        .about p {
+            font-size: 1.0rem;
+            margin-top: 20px;
+            line-height: 1.7;
+            text-align: justify;
+            color: rgba(255, 255, 255, 0.9);
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: aboutTextReveal 1s ease-out 0.6s forwards;
+        }
+
+        @keyframes aboutTextReveal {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .about-image {
+            flex: 1 1 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 204, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: particleFloat 20s linear infinite;
+            z-index: 1;
+        }
+
+        .about-image .img {
+            width: 50%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 170, 255, 0.7), 0 0 40px rgba(0, 170, 255, 0.4), 0 0 60px rgba(0, 170, 255, 0.2); 
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            animation: aboutImageFloat 8s ease-in-out infinite, aboutImageGlow 4s ease-in-out infinite alternate;
+            position: relative;
+            z-index: 2;
+            transform-style: preserve-3d;
+        }
+
+        .about-image .img:hover {
+            transform: scale(1.15) rotateY(10deg) rotateX(5deg);
+            box-shadow: 0 0 40px rgba(0, 170, 255, 1), 0 0 80px rgba(0, 170, 255, 0.6), 0 0 120px rgba(0, 170, 255, 0.3);
+            animation-play-state: paused;
+        }
+
+        @keyframes aboutImageFloat {
+            0%, 100% { 
+                transform: translateY(0px) rotateZ(0deg);
+            }
+            25% { 
+                transform: translateY(-20px) rotateZ(1deg);
+            }
+            50% { 
+                transform: translateY(-15px) rotateZ(0deg);
+            }
+            75% { 
+                transform: translateY(-25px) rotateZ(-1deg);
+            }
+        }
+
+        @keyframes aboutImageGlow {
+            0% { 
+                box-shadow: 0 0 20px rgba(0, 170, 255, 0.7), 0 0 40px rgba(0, 170, 255, 0.4), 0 0 60px rgba(0, 170, 255, 0.2);
+            }
+            100% { 
+                box-shadow: 0 0 30px rgba(0, 170, 255, 0.9), 0 0 60px rgba(0, 170, 255, 0.6), 0 0 90px rgba(0, 170, 255, 0.4);
+            }
+        }
+
+
+        .skills {
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: aboutTextReveal 1s ease-out 0.9s forwards;
+        }
+
+        .skills ul {
+            display: flex;
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            margin-top: 20px;
+            list-style: none;
+            gap: 15px;
+            padding: 0;
+            flex-wrap: wrap;
+        }
+
+        .skills ul li {
+            background-color: transparent;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin: 5px;
+            font-size: 1.0rem;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 170, 255, 0.7);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: skillBadgeReveal 0.6s ease-out forwards;
+        }
+
+        .skills ul li:nth-child(1) { animation-delay: 1.2s; }
+        .skills ul li:nth-child(2) { animation-delay: 1.3s; }
+        .skills ul li:nth-child(3) { animation-delay: 1.4s; }
+        .skills ul li:nth-child(4) { animation-delay: 1.5s; }
+        .skills ul li:nth-child(5) { animation-delay: 1.6s; }
+        .skills ul li:nth-child(6) { animation-delay: 1.7s; }
+        .skills ul li:nth-child(7) { animation-delay: 1.8s; }
+        .skills ul li:nth-child(8) { animation-delay: 1.9s; }
+        .skills ul li:nth-child(9) { animation-delay: 2.0s; }
+        .skills ul li:nth-child(10) { animation-delay: 2.1s; }
+
+        .skills ul li::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .skills ul li:hover::before {
+            left: 100%;
+        }
+
+        .skills ul li:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 170, 255, 1);
+        }
+
+        @keyframes skillBadgeReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Projects Section */
+        .projects {
+            min-height: 100vh;
+            padding: 80px 20px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(3, 0, 34, 0.9) 0%, rgba(0, 13, 26, 0.8) 100%);
+            border-radius: 0;
+            margin: 0;
+        }
+
+        .projects::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            backdrop-filter: blur(4px);
+            background: radial-gradient(circle at 30% 20%, rgba(0, 204, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(0, 255, 247, 0.08) 0%, transparent 50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .projects::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 120%;
+            height: 120%;
+            background-image: 
+                radial-gradient(2px 2px at 40px 60px, rgba(0, 204, 255, 0.6), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(0, 255, 247, 0.4), transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(0, 204, 255, 0.3), transparent),
+                radial-gradient(2px 2px at 160px 30px, rgba(0, 255, 247, 0.5), transparent);
+            background-repeat: repeat;
+            background-size: 250px 150px;
+            animation: projectsParticles 30s linear infinite;
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+
+
+        .projects h1 {
+            position: relative;
+            z-index: 2;
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 204, 255, 0.8);
+            margin-bottom: 30px;
+            animation: projectsTitle 2s ease-out;
+        }
+
+        @keyframes projectsTitle {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .projects p {
+            font-size: 1.1rem;
+            margin-top: 20px;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+        }    
+        
+        .projects .portfolio-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            flex-direction: row;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1600px;
+            padding: 0 20px;
+        }
+
+        /* New Project Layout - Main Container */
+        .project-main-container {
+            display: flex;
+            gap: 40px;
+            margin: 50px auto;
+            max-width: 1400px;
+            min-height: 500px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Left Sidebar - Vertical Tabs */
+        .project-sidebar {
+            flex: 0 0 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .vertical-tab {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            background: linear-gradient(145deg, 
+                rgba(6, 0, 72, 0.8) 0%,
+                rgba(0, 30, 60, 0.6) 100%);
+            border: 2px solid rgba(0, 204, 255, 0.2);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .vertical-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #00ccff, #00fff7);
+            transform: scaleY(0);
+            transition: transform 0.4s ease;
+            transform-origin: bottom;
+        }
+
+        .vertical-tab:hover,
+        .vertical-tab.active {
+            background: linear-gradient(145deg, 
+                rgba(0, 204, 255, 0.15) 0%,
+                rgba(6, 0, 72, 0.9) 100%);
+            border-color: rgba(0, 204, 255, 0.6);
+            box-shadow: 0 10px 40px rgba(0, 204, 255, 0.3);
+            transform: translateX(10px);
+        }
+
+        .vertical-tab:hover::before,
+        .vertical-tab.active::before {
+            transform: scaleY(1);
+        }
+
+        .tab-icon {
+            flex: 0 0 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(0, 204, 255, 0.2), rgba(0, 255, 247, 0.2));
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .vertical-tab:hover .tab-icon,
+        .vertical-tab.active .tab-icon {
+            background: linear-gradient(135deg, rgba(0, 204, 255, 0.4), rgba(0, 255, 247, 0.4));
+            transform: scale(1.1);
+        }
+
+        .tab-icon i {
+            font-size: 1.8rem;
+            color: #00ccff;
+            transition: all 0.3s ease;
+        }
+
+        .vertical-tab:hover .tab-icon i,
+        .vertical-tab.active .tab-icon i {
+            color: #ffffff;
+            text-shadow: 0 0 10px #00ccff;
+        }
+
+        .tab-content h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.3rem;
+            color: #ffffff;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-content p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #b0b0b0;
+            line-height: 1.4;
+            transition: all 0.3s ease;
+        }
+
+        .vertical-tab:hover .tab-content h3,
+        .vertical-tab.active .tab-content h3 {
+            color: #00ccff;
+        }
+
+        .vertical-tab:hover .tab-content p,
+        .vertical-tab.active .tab-content p {
+            color: #ffffff;
+        }
+
+        .tab-glow {
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00ccff, transparent, #00fff7, transparent);
+            border-radius: 17px;
+            z-index: -1;
+            opacity: 0;
+            animation: rotateGlow 3s linear infinite;
+            transition: opacity 0.3s ease;
+        }
+
+        .vertical-tab.active .tab-glow {
+            opacity: 0.7;
+        }
+
+        /* Right Side - Carousel Container */
+        .project-carousel-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(145deg, 
+                rgba(6, 0, 72, 0.4) 0%,
+                rgba(0, 30, 60, 0.2) 100%);
+            border: 1px solid rgba(0, 204, 255, 0.2);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        /* Carousel Header */
+        .carousel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+            background: linear-gradient(90deg, 
+                rgba(0, 204, 255, 0.1) 0%,
+                rgba(6, 0, 72, 0.3) 100%);
+            border-bottom: 1px solid rgba(0, 204, 255, 0.2);
+        }
+
+        .carousel-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .carousel-title span:first-child {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #00ccff;
+            text-shadow: 0 0 5px rgba(0, 204, 255, 0.5);
+        }
+
+        .project-count {
+            font-size: 1rem;
+            color: #b0b0b0;
+        }
+
+        .carousel-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .carousel-btn {
+            width: 45px;
+            height: 45px;
+            border: 2px solid rgba(0, 204, 255, 0.3);
+            background: linear-gradient(145deg, rgba(0, 204, 255, 0.1), transparent);
+            color: #00ccff;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background: linear-gradient(145deg, rgba(0, 204, 255, 0.3), rgba(0, 255, 247, 0.2));
+            border-color: rgba(0, 204, 255, 0.6);
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0, 204, 255, 0.3);
+        }
+
+        .carousel-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Carousel Content */
+        .project-carousel {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            padding: 30px;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 25px;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform;
+        }
+
+        .carousel-project-card {
+            flex: 0 0 300px;
+            background: linear-gradient(145deg, 
+                rgba(6, 0, 72, 0.8) 0%,
+                rgba(0, 30, 60, 0.6) 100%);
+            border: 1px solid rgba(0, 204, 255, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carousel-project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ccff, transparent);
+            transition: left 0.6s ease;
+        }
+
+        .carousel-project-card:hover::before {
+            left: 100%;
+        }
+
+        .carousel-project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 204, 255, 0.4);
+            border-color: rgba(0, 204, 255, 0.6);
+        }
+
+        .carousel-project-card h5 {
+            color: #00ccff;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .carousel-project-card p {
+            color: #ffffff;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        /* Project Thumbnail Styling */
+        .project-thumbnail {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 204, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .project-thumbnail:hover {
+            box-shadow: 0 8px 25px rgba(0, 204, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .project-thumbnail iframe {
+            transition: all 0.3s ease;
+        }
+
+        .carousel-project-card:hover .project-thumbnail iframe {
+            transform: scale(1.02);
+        }
+
+        /* Project Video Styling for Music Section */
+        .project-video {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-video::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(255, 107, 107, 0.1) 0%,
+                rgba(168, 230, 207, 0.1) 50%,
+                rgba(255, 107, 107, 0.1) 100%);
+            border-radius: 8px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .project-video:hover {
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .project-video:hover::before {
+            opacity: 1;
+        }
+
+        .project-video iframe {
+            transition: all 0.3s ease;
+        }
+
+        .carousel-project-card:hover .project-video iframe {
+            transform: scale(1.02);
+        }
+
+        /* Carousel Indicators */
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px;
+            background: linear-gradient(90deg, 
+                transparent 0%,
+                rgba(0, 204, 255, 0.05) 50%,
+                transparent 100%);
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0, 204, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: #00ccff;
+            box-shadow: 0 0 10px rgba(0, 204, 255, 0.5);
+        }
+
+        /* Animations */
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Old tab-circle styles removed - using new vertical tabs */
+
+        .tab-circle::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, 
+                #00ccff 0%,
+                #00fff7 25%,
+                #ff6b6b 50%,
+                #a8e6cf 75%,
+                #00ccff 100%);
+            background-size: 400% 400%;
+            animation: holographicBorder 3s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .circle-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 3;
+            transition: all 0.4s ease;
+        }
+
+        .circle-content i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+            text-shadow: 0 0 15px currentColor;
+        }
+
+        .circle-content span {
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .holographic-ring {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 204, 255, 0.3);
+            animation: ringPulse 2s ease-in-out infinite;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .glow-effect {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, 
+                rgba(0, 204, 255, 0.2) 0%,
+                rgba(0, 255, 247, 0.1) 50%,
+                transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: 1;
+        }
+
+        /* Active and Hover States */
+        .tab-circle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(0, 204, 255, 0.6);
+        }
+
+        .tab-circle:hover .holographic-ring {
+            opacity: 1;
+            transform: scale(1.2);
+        }
+
+        .tab-circle:hover .glow-effect {
+            opacity: 1;
+            animation: glowPulse 1.5s ease-in-out infinite;
+        }
+
+        .tab-circle:hover .circle-content {
+            transform: translate(-50%, -50%) scale(1.1);
+            text-shadow: 0 0 20px currentColor;
+        }
+
+        .tab-circle.active {
+            transform: scale(1.15);
+            box-shadow: 0 0 50px rgba(0, 204, 255, 0.8);
+            background: linear-gradient(45deg, 
+                rgba(0, 204, 255, 0.2) 0%,
+                rgba(0, 255, 247, 0.2) 25%,
+                rgba(255, 107, 107, 0.2) 50%,
+                rgba(168, 230, 207, 0.2) 75%,
+                rgba(0, 204, 255, 0.2) 100%);
+        }
+
+        .tab-circle.active .holographic-ring {
+            opacity: 1;
+            border-color: rgba(0, 204, 255, 0.8);
+            animation: ringPulse 1.5s ease-in-out infinite;
+        }
+
+        .tab-circle.active .glow-effect {
+            opacity: 1;
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        .tab-circle.active .circle-content {
+            color: #00ccff;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* Project Content Areas */
+        .project-content-wrapper {
+            position: relative;
+            min-height: 400px;
+            z-index: 2;
+        }
+
+        .project-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .project-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: linear-gradient(145deg, rgba(6, 0, 72, 0.6), rgba(0, 30, 60, 0.4));
+            color: #ffffff;
+            border-radius: 15px;
+            margin: 5px;
+            width: 280px;
+            min-width: 260px;
+            flex: 1 1 calc(20% - 25px);
+            max-width: 320px;
+            box-shadow: 0 8px 32px rgba(0, 170, 255, 0.3);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0, 204, 255, 0.2);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ccff, transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 170, 255, 0.6);
+            border-color: rgba(0, 204, 255, 0.6);
+        }
+
+        .card .card-body {
+            padding: 20px;
+        }
+
+        .card .card-title {
+            font-size: 1.5rem;
+            color: #00ccff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 2px #00ccff;
+            font-weight: bold;
+        }
+
+        .card .card-text {
+            font-size: 1.0rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .card .btn {
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card .btn-primary {
+            background-color: #00ccff;
+            border-color: #00ccff;
+            color: #000000;
+        }
+
+        .card .btn-primary:hover {
+            background-color: #00aaff;
+            border-color: #00aaff;
+            color: #ffffff;
+        }
+
+        .card .btn-outline-light {
+            color: #ffffff;
+            border-color: #ffffff;
+        }
+
+        .card .btn-outline-light:hover {
+            color: #00ccff;
+            border-color: #00ccff;
+            background-color: rgba(0, 204, 255, 0.1);
+        }
+
+        /* Work Experience Section */
+        .experience-container {
+            background: linear-gradient(135deg, 
+                #060048 0%, 
+                #001e3c 30%, 
+                #060048 70%, 
+                #000a1a 100%);
+            min-height: 100vh;
+            padding: 100px 50px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            width: 100%;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .experience-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, 
+                rgba(0, 204, 255, 0.03) 0%,
+                rgba(0, 255, 247, 0.02) 30%,
+                transparent 70%);
+            z-index: 1;
+        }
+
+        .experience-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(0, 204, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 255, 247, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 107, 107, 0.05) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        /* Experience Section Headings */
+        .experience-container h1 {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 204, 255, 0.8);
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .experience-container h1 span {
+            background: linear-gradient(90deg, #00ccff, #00fff7, #ffffff, #00fff7, #00ccff);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleShimmer 4s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(0, 204, 255, 0.9);
+            filter: drop-shadow(0 0 10px rgba(0, 204, 255, 0.7));
+        }
+
+        .experience-container p {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #b0c4de;
+            margin-bottom: 50px;
+            font-weight: 400;
+            text-shadow: 0 0 10px rgba(176, 196, 222, 0.5);
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        @keyframes titleShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Enhanced floating geometric shapes for experience */
+        .experience-triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+            z-index: 1;
+            opacity: 0.15;
+            filter: drop-shadow(0 0 10px currentColor);
+        }
+
+        .experience-triangle-1 {
+            top: 8%;
+            left: 3%;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 75px solid #00ccff;
+            animation: float 6s ease-in-out infinite, rotate 20s linear infinite;
+        }
+
+        .experience-triangle-2 {
+            top: 15%;
+            right: 5%;
+            border-left: 35px solid transparent;
+            border-right: 35px solid transparent;
+            border-bottom: 55px solid #00fff7;
+            animation: float 8s ease-in-out infinite reverse, rotate 25s linear infinite reverse;
+        }
+
+        .experience-triangle-3 {
+            bottom: 25%;
+            left: 8%;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 85px solid #ff6b6b;
+            animation: float 10s ease-in-out infinite, rotate 30s linear infinite;
+        }
+
+        .experience-triangle-4 {
+            bottom: 10%;
+            right: 12%;
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 60px solid #a8e6cf;
+            animation: float 7s ease-in-out infinite reverse, rotate 22s linear infinite reverse;
+        }
+
+        .experience-triangle-5 {
+            top: 45%;
+            right: 2%;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 45px solid #00ccff;
+            animation: float 9s ease-in-out infinite, rotate 18s linear infinite;
+        }
+
+        /* Additional geometric shapes */
+        .experience-triangle-6 {
+            top: 60%;
+            left: 2%;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #00ccff, #00fff7);
+            border-radius: 50%;
+            animation: float 12s ease-in-out infinite, pulse 3s ease-in-out infinite;
+        }
+
+        .experience-triangle-7 {
+            top: 30%;
+            left: 85%;
+            width: 25px;
+            height: 25px;
+            background: linear-gradient(45deg, #ff6b6b, #a8e6cf);
+            transform: rotate(45deg);
+            animation: float 11s ease-in-out infinite reverse, rotate 15s linear infinite;
+        }
+
+        .experience-triangle-8 {
+            bottom: 40%;
+            right: 5%;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(45deg, #a8e6cf, #00ccff);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            animation: float 13s ease-in-out infinite, rotate 28s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Experience Timeline */
+        .experience-timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 50px auto 0;
+            padding: 0 20px;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(180deg, 
+                transparent 0%,
+                #00ccff 10%, 
+                #00fff7 30%,
+                #ff6b6b 50%,
+                #a8e6cf 70%,
+                #00ccff 90%,
+                transparent 100%);
+            transform: translateX(-50%);
+            border-radius: 3px;
+            box-shadow: 
+                0 0 20px rgba(0, 204, 255, 0.8),
+                inset 0 0 10px rgba(0, 255, 247, 0.3);
+            animation: timelineGlow 3s ease-in-out infinite alternate;
+        }
+
+        .experience-timeline::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 12px;
+            background: linear-gradient(180deg, 
+                rgba(0, 204, 255, 0.2) 0%,
+                rgba(0, 255, 247, 0.1) 50%,
+                rgba(0, 204, 255, 0.2) 100%);
+            transform: translateX(-50%);
+            border-radius: 6px;
+            z-index: -1;
+        }
+
+        @keyframes timelineGlow {
+            0% {
+                box-shadow: 
+                    0 0 20px rgba(0, 204, 255, 0.8),
+                    inset 0 0 10px rgba(0, 255, 247, 0.3);
+            }
+            100% {
+                box-shadow: 
+                    0 0 40px rgba(0, 204, 255, 1),
+                    inset 0 0 15px rgba(0, 255, 247, 0.5);
+            }
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 40px 0;
+            width: 100%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: 50%;
+            padding-right: 40px;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 50%;
+            margin-right: 0;
+            padding-left: 40px;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, 
+                #00ccff 0%, 
+                #00fff7 25%, 
+                #ffffff 50%, 
+                #00fff7 75%, 
+                #00ccff 100%);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            box-shadow: 
+                0 0 30px rgba(0, 204, 255, 0.9),
+                inset 0 0 10px rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(0, 204, 255, 0.8);
+            animation: dotPulse 2.5s ease-in-out infinite;
+        }
+
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 2px solid rgba(0, 204, 255, 0.4);
+            border-radius: 50%;
+            animation: dotRipple 2s ease-in-out infinite;
+        }
+
+        .timeline-dot::after {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border: 1px solid rgba(0, 204, 255, 0.2);
+            border-radius: 50%;
+            animation: dotRipple 2s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% {
+                transform: translateX(-50%) scale(1);
+                box-shadow: 
+                    0 0 30px rgba(0, 204, 255, 0.9),
+                    inset 0 0 10px rgba(255, 255, 255, 0.3);
+            }
+            50% {
+                transform: translateX(-50%) scale(1.2);
+                box-shadow: 
+                    0 0 50px rgba(0, 204, 255, 1),
+                    inset 0 0 15px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        @keyframes dotRipple {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .experience-card {
+            background: linear-gradient(145deg, 
+                rgba(6, 0, 72, 0.9) 0%,
+                rgba(0, 30, 60, 0.8) 30%,
+                rgba(6, 0, 72, 0.9) 70%,
+                rgba(0, 15, 40, 0.95) 100%);
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            backdrop-filter: blur(15px);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                #00ccff, #00fff7, #ff6b6b, #a8e6cf, #00ccff);
+            background-size: 400% 400%;
+            border-radius: 20px;
+            z-index: -2;
+            animation: holographicBorder 4s ease-in-out infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .experience-card::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            background: linear-gradient(145deg, 
+                rgba(6, 0, 72, 0.95) 0%,
+                rgba(0, 30, 60, 0.9) 30%,
+                rgba(6, 0, 72, 0.95) 70%,
+                rgba(0, 15, 40, 0.98) 100%);
+            border-radius: 18px;
+            z-index: -1;
+        }
+
+        .experience-card:hover::before {
+            opacity: 1;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 
+                0 25px 60px rgba(0, 204, 255, 0.4),
+                0 0 40px rgba(0, 204, 255, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .experience-header h3 {
+            color: #00ccff;
+            margin: 0;
+            font-size: 1.4rem;
+            font-weight: 700;
+            line-height: 1.3;
+            flex: 1;
+            text-shadow: 0 0 10px rgba(0, 204, 255, 0.5);
+            background: linear-gradient(90deg, #00ccff, #00fff7, #00ccff);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes textShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .experience-year {
+            background: linear-gradient(45deg, #00ccff, #00fff7, #ffffff, #00fff7, #00ccff);
+            background-size: 300% 100%;
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-left: 15px;
+            box-shadow: 
+                0 4px 15px rgba(0, 204, 255, 0.4),
+                0 0 20px rgba(0, 204, 255, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(0, 204, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: yearShimmer 4s ease-in-out infinite;
+        }
+
+        .experience-year::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .experience-card:hover .experience-year::before {
+            left: 100%;
+        }
+
+        @keyframes yearShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .experience-details {
+            margin-top: 10px;
+        }
+
+        .experience-company {
+            color: #ffffff;
+            font-weight: 600;
+            margin: 8px 0 5px 0;
+            font-size: 1.15rem;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .experience-location {
+            color: #b0c4de;
+            margin: 5px 0;
+            font-size: 0.95rem;
+            font-style: italic;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .experience-location::before {
+            content: '📍';
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        /* Enhanced animation keyframes */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes holographicBorder {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Contact Section */
+        .contact-container {
+            min-height: 100vh;
+            padding: 80px 50px;
+            background: linear-gradient(135deg, rgba(3, 0, 34, 0.9) 0%, rgba(0, 13, 26, 0.8) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        .contact-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            backdrop-filter: blur(4px);
+            background: radial-gradient(circle at 20% 30%, rgba(0, 204, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 70%, rgba(0, 255, 247, 0.08) 0%, transparent 50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .contact-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 120%;
+            height: 120%;
+            background-image: 
+                radial-gradient(2px 2px at 40px 60px, rgba(0, 204, 255, 0.5), transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(0, 255, 247, 0.3), transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(0, 204, 255, 0.2), transparent);
+            background-repeat: repeat;
+            background-size: 250px 150px;
+            animation: contactParticles 35s linear infinite;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            padding: 50px;
+            background-color: rgba(6, 0, 72, 0.4);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 170, 255, 0.7);
+        }
+
+
+
+        .contact-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(6, 0, 72, 0.6);
+            border-radius: 20px;
+            padding: 50px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 204, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 170, 255, 0.4);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .contact-content h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 204, 255, 0.8);
+            margin-bottom: 30px;
+            text-align: center;
+            animation: contactTitle 2s ease-out;
+        }
+
+        @keyframes contactTitle {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-label {
+            color: #00ccff;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(0, 204, 255, 0.5);
+        }
+
+        .form-control {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(0, 204, 255, 0.3);
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 12px 16px;
+            box-shadow: 0 2px 10px rgba(0, 170, 255, 0.1);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-control:focus {
+            border-color: #00ccff;
+            box-shadow: 0 0 0 3px rgba(0, 204, 255, 0.2), 0 2px 20px rgba(0, 170, 255, 0.3);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            outline: none;
+            transform: translateY(-1px);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-primary {
+            background-color: #00ccff;
+            border-color: #00ccff;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background-color: #00aaff;
+            border-color: #00aaff;
+            color: #ffffff;
+        }
+
+        .btn {
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 1.0rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background-color: #00ccff;
+            color: #000000;
+            box-shadow: 0 5px 20px rgba(0, 170, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(0, 0, 0, 0.7);
+            color: #00ccff;
+            text-align: center;
+            padding: 30px 10px 20px 10px;
+            border-radius: 20px;
+            margin: 40px 20px 0 20px;
+            box-shadow: 0 0 20px rgba(0, 170, 255, 0.7);
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+        .footer a {
+            color: #00ccff;
+            margin: 0 10px;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px #00ccff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1600px) {
+            .projects {
+                padding: 80px 15px;
+            }
+            .projects .portfolio-cards {
+                gap: 18px;
+                max-width: 1400px;
+                padding: 0 15px;
+            }
+            .card {
+                width: 260px;
+                min-width: 240px;
+                flex: 1 1 calc(20% - 20px);
+                max-width: 290px;
+            }
+            .contact-container {
+                padding: 60px 30px;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .hero, .about-container, .projects, .container {
+                padding: 60px 15px;
+            }
+            .contact-container {
+                padding: 50px 20px;
+            }
+            .contact-content {
+                padding: 40px;
+                max-width: 700px;
+            }
+            .projects .portfolio-cards {
+                gap: 15px;
+                max-width: 1200px;
+                padding: 0 10px;
+            }
+            .card {
+                width: 240px;
+                min-width: 220px;
+                flex: 1 1 calc(20% - 18px);
+                max-width: 270px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .card {
+                width: 220px;
+                min-width: 200px;
+                flex: 1 1 calc(25% - 15px);
+                max-width: 250px;
+            }
+            .projects .portfolio-cards {
+                gap: 12px;
+                padding: 0 10px;
+            }
+        }
+        @media (max-width: 991.98px) {
+            .hero, .about-container, .projects, .container {
+                flex-direction: column !important;
+                padding: 30px 20px;
+            }
+
+            .about-container .skills ul {
+                flex-direction: row !important;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .hero {
+                height: auto;
+                min-height: 80vh;
+            }
+
+            .card {
+                width: 300px;
+                min-width: 280px;
+                flex: 1 1 calc(33.33% - 18px);
+                max-width: 350px;
+            }
+            
+            .projects .portfolio-cards {
+                gap: 18px;
+                padding: 0 15px;
+            }
+            
+            .projects {
+                padding: 60px 10px;
+            }
+            
+            .contact-container {
+                padding: 40px 15px;
+            }
+            
+            .contact-content {
+                padding: 30px;
+                max-width: 600px;
+            }
+            
+            .contact-content h1 {
+                font-size: 2.5rem;
+            }
+            .hero-text, .about, .about-image {
+                width: 100%;
+                padding: 15px;
+            }
+            .profile-image, .about-image {
+                justify-content: center;
+                align-items: center;
+                margin-bottom: 30px;
+            }
+            .profile-image .img, .about-image .img {
+                width: 85%;
+                min-width: 450px;
+                min-height: 450px;
+                max-width: 650px;
+                max-height: 650px;
+            }
+            .navbar-nav .nav-link {
+                margin-right: 0;
+                margin-bottom: 15px;
+                text-align: center;
+            }
+            .links .nav-link {
+                margin-right: 0;
+            }
+            .projects .portfolio-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                width: min(90%, 350px);
+                margin: 15px 0;
+            }
+            
+            /* Tablet responsive for new project layout */
+            .project-main-container {
+                gap: 30px;
+                margin: 30px auto;
+            }
+            
+            .project-sidebar {
+                flex: 0 0 300px;
+            }
+            
+            .vertical-tab {
+                padding: 20px;
+            }
+            
+            .tab-icon {
+                flex: 0 0 50px;
+                height: 50px;
+            }
+            
+            .tab-icon i {
+                font-size: 1.5rem;
+            }
+            
+            .carousel-project-card {
+                flex: 0 0 280px;
+            }
+            
+            /* Work Experience responsive for tablets */
+            .experience-container {
+                padding: 60px 0;
+            }
+            
+            .experience-timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 60px;
+                margin-right: 0;
+                padding-left: 20px;
+                padding-right: 0;
+                text-align: left;
+            }
+            
+            .timeline-dot {
+                left: 30px;
+                transform: none;
+            }
+            
+            .experience-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .experience-year {
+                margin-left: 0;
+            }
+            
+            /* Experience heading responsive - tablets */
+            .experience-container h1 {
+                font-size: 2.8rem;
+            }
+            
+            .experience-container p {
+                font-size: 1.1rem;
+                margin-bottom: 40px;
+            }
+        }
+        @media (max-width: 767.98px) {
+            .hero, .about-container, .projects, .container {
+            padding: 10px;
+            }
+
+            .about-container .skills ul {
+            flex-direction: row !important;
+            align-items: center;
+            }
+
+            .hero-text h1, .about h1, .projects h1, .container h1 {
+            font-size: 2rem;
+            }
+            .hero-text h2 {
+            font-size: 1.2rem;
+            }
+            .profile-image .img, .about-image .img {
+            width: 90%;
+            min-width: 320px;
+            min-height: 320px;
+            max-width: 450px;
+            max-height: 450px;
+            }
+            .skills ul {
+            flex-direction: row !important;
+            gap: 5px;
+            }
+            .footer {
+            font-size: 0.9rem;
+            padding: 20px 5px 10px 5px;
+            }
+        }
+        @media (max-width: 575.98px) {
+            .navbar-brand,
+            .navbar-brand span {
+            margin-left: 2px;
+            font-size: 0.9rem;
+            }
+            .hero-text, .about, .about-image {
+            padding: 5px;
+            }
+            .profile-image .img, .about-image .img {
+            width: 100%;
+            }
+
+            .about-container .skills ul {
+            flex-direction: row !important;
+            align-items: center;
+            }
+            .skills ul {
+            flex-direction: row !important;
+            gap: 2px;
+            }
+            .card {
+            width: 100%;
+            margin: 10px 0;
+            }
+            .footer {
+            font-size: 0.8rem;
+            padding: 10px 2px 5px 2px;
+            }
+            
+            /* Mobile layout for new project section */
+            .project-main-container {
+                flex-direction: column;
+                gap: 20px;
+                margin: 20px auto;
+                padding: 0 10px;
+            }
+            
+            .project-sidebar {
+                flex: none;
+                order: 1;
+            }
+            
+            .vertical-tab {
+                flex-direction: row;
+                padding: 15px;
+                gap: 15px;
+            }
+            
+            .tab-icon {
+                flex: 0 0 40px;
+                height: 40px;
+            }
+            
+            .tab-icon i {
+                font-size: 1.2rem;
+            }
+            
+            .tab-content h3 {
+                font-size: 1.1rem;
+            }
+            
+            .tab-content p {
+                font-size: 0.8rem;
+            }
+            
+            .project-carousel-container {
+                order: 2;
+            }
+            
+            .carousel-header {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .carousel-title span:first-child {
+                font-size: 1.2rem;
+            }
+            
+            .project-carousel {
+                padding: 15px;
+            }
+            
+            .carousel-project-card {
+                flex: 0 0 250px;
+                padding: 20px;
+            }
+            
+            /* Work Experience responsive for mobile */
+            .experience-container {
+                padding: 40px 0;
+            }
+            
+            .experience-timeline {
+                padding: 0 10px;
+            }
+            
+            .experience-timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 50px;
+                margin-right: 0;
+                padding-left: 15px;
+                padding-right: 0;
+                text-align: left;
+            }
+            
+            .timeline-dot {
+                left: 20px;
+                width: 15px;
+                height: 15px;
+            }
+            
+            .experience-card {
+                padding: 20px;
+            }
+            
+            .experience-header h3 {
+                font-size: 1.1rem;
+            }
+            
+            .experience-year {
+                font-size: 0.8rem;
+                padding: 4px 12px;
+            }
+            
+            .experience-company {
+                font-size: 1rem;
+            }
+            
+            .experience-location {
+                font-size: 0.9rem;
+            }
+            
+            /* Experience heading responsive - mobile */
+            .experience-container h1 {
+                font-size: 2.2rem;
+                margin-bottom: 15px;
+            }
+            
+            .experience-container p {
+                font-size: 1rem;
+                margin-bottom: 30px;
+                padding: 0 15px;
+            }
+        }
+        @media (max-width: 1200px) {
+            .navbar-toggler {
+                position: absolute;
+                right: 20px;
+                top: 10px;
+                left: auto;
+                z-index: 1051;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-toggler {
+                position: absolute;
+                right: 20px;
+                top: 10px;
+                left: auto;
+                z-index: 1051;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .navbar-toggler {
+                position: absolute;
+                right: 20px;
+                top: 10px;
+                left: auto;
+                z-index: 1051;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .navbar-toggler {
+                position: absolute;
+                right: 20px;
+                top: 10px;
+                left: auto;
+                z-index: 1051;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+        .navbar-toggler {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            left: auto;
+            z-index: 1051;
+        }
+    }
+
+    /* ===== COMPREHENSIVE MOBILE RESPONSIVE STYLES ===== */
+    
+    /* Mobile First - Base Mobile Styles (up to 768px) */
+    @media (max-width: 768px) {
+        
+        /* Hero Section Mobile */
+        .hero {
+            padding: 60px 15px !important;
+            min-height: 100vh;
+        }
+        
+        .hero-content {
+            max-width: 90% !important;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: clamp(2rem, 8vw, 3.5rem) !important;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+        
+        .hero .role-text {
+            font-size: clamp(1rem, 4vw, 1.3rem) !important;
+            margin-bottom: 25px;
+        }
+        
+        .profile-image {
+            width: 80% !important;
+            max-width: 280px;
+            margin-bottom: 30px;
+        }
+        
+        .download-resume {
+            padding: 12px 25px !important;
+            font-size: 1rem !important;
+            margin-top: 20px;
+        }
+        
+        /* About Section Mobile */
+        .about {
+            padding: 60px 20px !important;
+        }
+        
+        .about h2 {
+            font-size: clamp(2rem, 6vw, 3rem) !important;
+            margin-bottom: 20px;
+        }
+        
+        .about p {
+            font-size: 1rem !important;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .skills-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 15px !important;
+            margin-top: 30px;
+        }
+        
+        .skill-item {
+            padding: 15px !important;
+            font-size: 0.9rem !important;
+        }
+        
+        /* Projects Section Mobile */
+        .projects {
+            padding: 60px 15px !important;
+            overflow-x: hidden !important;
+        }
+        
+        .projects h1 {
+            font-size: clamp(2rem, 6vw, 3rem) !important;
+            margin-bottom: 20px;
+        }
+        
+        .projects p {
+            font-size: 1rem !important;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+        
+        /* Main container mobile layout */
+        .project-main-container {
+            flex-direction: column !important;
+            gap: 25px !important;
+            margin: 30px auto !important;
+            max-width: 95% !important;
+            padding: 0 10px;
+        }
+        
+        /* Vertical tabs become horizontal on mobile */
+        .project-sidebar {
+            flex: none !important;
+            flex-direction: row !important;
+            overflow-x: auto !important;
+            gap: 15px !important;
+            padding-bottom: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0, 204, 255, 0.5) transparent;
+        }
+        
+        .project-sidebar::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .project-sidebar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 2px;
+        }
+        
+        .project-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(0, 204, 255, 0.6);
+            border-radius: 2px;
+        }
+        
+        .vertical-tab {
+            flex: 0 0 280px !important;
+            padding: 20px !important;
+            transform: none !important;
+        }
+        
+        .vertical-tab:hover,
+        .vertical-tab.active {
+            transform: scale(1.02) !important;
+        }
+        
+        .tab-icon {
+            flex: 0 0 50px !important;
+            height: 50px !important;
+        }
+        
+        .tab-icon i {
+            font-size: 1.5rem !important;
+        }
+        
+        .tab-content h3 {
+            font-size: 1.1rem !important;
+        }
+        
+        .tab-content p {
+            font-size: 0.85rem !important;
+        }
+        
+        /* Carousel container mobile */
+        .project-carousel-container {
+            flex: none !important;
+            min-height: 400px;
+        }
+        
+        .carousel-header {
+            padding: 20px !important;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .carousel-title {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .carousel-title span:first-child {
+            font-size: 1.3rem !important;
+        }
+        
+        .carousel-controls {
+            gap: 8px;
+        }
+        
+        .carousel-btn {
+            width: 40px !important;
+            height: 40px !important;
+            font-size: 1rem !important;
+        }
+        
+        /* Carousel content mobile */
+        .carousel-content {
+            padding: 15px !important;
+        }
+        
+        .carousel-track {
+            gap: 15px !important;
+        }
+        
+        .project-card {
+            min-width: 280px !important;
+            max-width: 320px !important;
+            padding: 20px !important;
+            margin: 0 auto;
+        }
+        
+        .project-card h3 {
+            font-size: 1.2rem !important;
+            margin-bottom: 12px;
+        }
+        
+        .project-card p {
+            font-size: 0.9rem !important;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .project-tech {
+            flex-wrap: wrap !important;
+            gap: 6px !important;
+            margin-bottom: 15px;
+        }
+        
+        .tech-tag {
+            padding: 4px 8px !important;
+            font-size: 0.75rem !important;
+        }
+        
+        .project-links {
+            flex-direction: column !important;
+            gap: 8px;
+        }
+        
+        .project-links a {
+            padding: 10px 16px !important;
+            font-size: 0.9rem !important;
+            text-align: center;
+        }
+        
+        /* Carousel indicators mobile */
+        .carousel-indicators {
+            margin-top: 15px;
+            gap: 8px;
+        }
+        
+        .indicator {
+            width: 8px !important;
+            height: 8px !important;
+        }
+        
+        /* Prevent horizontal overflow in carousel */
+        .project-carousel {
+            overflow-x: hidden !important;
+        }
+        
+        /* Fix carousel project card naming consistency */
+        .carousel-project-card {
+            min-width: 280px !important;
+            max-width: 320px !important;
+            flex: 0 0 300px !important;
+        }
+        
+        /* Work Experience Section Mobile */
+        .experience-container {
+            padding: 60px 20px !important;
+        }
+        
+        .experience-container h1 {
+            font-size: clamp(2rem, 6vw, 3rem) !important;
+            margin-bottom: 15px;
+        }
+        
+        .experience-container p {
+            font-size: 1rem !important;
+            margin-bottom: 40px;
+        }
+        
+        .timeline {
+            margin-left: 0 !important;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            left: 15px !important;
+        }
+        
+        .timeline-item {
+            margin-bottom: 40px !important;
+            padding-left: 0 !important;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            left: -45px !important;
+            width: 12px !important;
+            height: 12px !important;
+        }
+        
+        .timeline-content {
+            padding: 20px !important;
+            margin-left: 0;
+        }
+        
+        .timeline-content h3 {
+            font-size: 1.2rem !important;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-content h4 {
+            font-size: 1rem !important;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-content p {
+            font-size: 0.9rem !important;
+            line-height: 1.5;
+        }
+        
+        .experience-date, .experience-location {
+            font-size: 0.85rem !important;
+            margin-bottom: 8px;
+        }
+        
+        /* Contact Section Mobile */
+        .contact-container {
+            padding: 60px 20px !important;
+        }
+        
+        .contact-container h2 {
+            font-size: clamp(2rem, 6vw, 3rem) !important;
+            margin-bottom: 15px;
+        }
+        
+        .contact-container p {
+            font-size: 1rem !important;
+            margin-bottom: 40px;
+        }
+        
+        .contact-form {
+            max-width: 100% !important;
+            padding: 25px !important;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            font-size: 1rem !important;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            padding: 12px !important;
+            font-size: 1rem !important;
+        }
+        
+        .contact-submit {
+            padding: 12px 30px !important;
+            font-size: 1rem !important;
+            width: 100%;
+        }
+        
+        /* Navigation Mobile Improvements */
+        .navbar-brand {
+            font-size: 1.2rem !important;
+            margin-left: 10px !important;
+        }
+        
+        .navbar-collapse {
+            background: rgba(3, 0, 34, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            margin-top: 10px;
+            padding: 20px;
+            border: 1px solid rgba(0, 204, 255, 0.3);
+        }
+        
+        .navbar-nav .nav-link {
+            padding: 12px 0 !important;
+            font-size: 1.1rem !important;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 204, 255, 0.2);
+        }
+        
+        .navbar-nav .nav-link:last-child {
+            border-bottom: none;
+        }
+    }
+    
+    /* Small Mobile Devices (up to 480px) */
+    @media (max-width: 480px) {
+        
+        /* Extra small screen adjustments */
+        .hero {
+            padding: 40px 10px !important;
+        }
+        
+        .hero h1 {
+            font-size: clamp(1.8rem, 10vw, 2.8rem) !important;
+        }
+        
+        .profile-image {
+            width: 85% !important;
+            max-width: 250px;
+        }
+        
+        .project-main-container,
+        .experience-container,
+        .contact-container,
+        .about {
+            padding: 40px 10px !important;
+        }
+        
+        /* Extra small mobile - stack tabs vertically */
+        .project-sidebar {
+            flex-direction: column !important;
+            overflow-x: visible !important;
+        }
+        
+        .vertical-tab {
+            flex: none !important;
+            width: 100% !important;
+        }
+        
+        .skills-grid {
+            grid-template-columns: 1fr !important;
+        }
+        
+        .timeline {
+            padding-left: 25px;
+        }
+        
+        .timeline::before {
+            left: 12px !important;
+        }
+        
+        .timeline-item::before {
+            left: -42px !important;
+            width: 10px !important;
+            height: 10px !important;
+        }
+        
+        .contact-form {
+            padding: 20px !important;
+            margin: 0 5px;
+        }
+        
+        /* Carousel improvements for very small screens */
+        .carousel-container {
+            min-height: 350px;
+            margin: 0 5px;
+        }
+        
+        .project-card {
+            padding: 15px !important;
+        }
+        
+        .project-card h3 {
+            font-size: 1.1rem !important;
+        }
+        
+        .project-card p {
+            font-size: 0.85rem !important;
+        }
+    }
+    
+    /* Tablet Portrait (481px to 768px) */
+    @media (min-width: 481px) and (max-width: 768px) {
+        
+        .project-tabs {
+            flex-direction: row !important;
+            justify-content: center;
+        }
+        
+        .tab-button {
+            flex: 0 1 auto;
+            min-width: 120px;
+        }
+        
+        .skills-grid {
+            grid-template-columns: repeat(3, 1fr) !important;
+        }
+        
+        .carousel-container {
+            min-height: 450px;
+        }
+    }
+    
+    /* Landscape Mobile & Small Tablets (769px to 991px) */
+    @media (min-width: 769px) and (max-width: 991px) {
+        
+        .project-main-container {
+            flex-direction: row !important;
+            max-width: 95% !important;
+        }
+        
+        .project-sidebar {
+            flex: 0 0 280px !important;
+            flex-direction: column !important;
+            overflow-x: visible !important;
+        }
+        
+        .project-carousel-container {
+            flex: 1 !important;
+        }
+        
+        .skills-grid {
+            grid-template-columns: repeat(4, 1fr) !important;
+        }
+        
+        .hero-content {
+            max-width: 85%;
+        }
+        
+        .profile-image {
+            width: 70%;
+            max-width: 350px;
+        }
+    }
+    
+        /* Generic Mobile Utilities */
+    @media (max-width: 991px) {
+        
+        /* Hide overflow on mobile to prevent horizontal scroll */
+        body {
+            overflow-x: hidden;
+        }
+        
+        /* Ensure all sections are properly contained */
+        .hero,
+        .about,
+        .projects,
+        .experience-container,
+        .contact-container {
+            width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Ensure project components don't cause horizontal scroll */
+        .project-main-container,
+        .project-sidebar,
+        .project-carousel-container,
+        .carousel-track {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Fix any remaining horizontal scroll issues in projects */
+        .projects * {
+            max-width: 100%;
+        }        /* Mobile-friendly button sizing */
+        .btn {
+            min-height: 44px; /* Apple's recommended touch target size */
+            padding: 12px 20px;
+        }
+        
+        /* Improve readability on small screens */
+        p, span, div {
+            word-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        /* Mobile scroll improvements */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Touch-friendly interactive elements */
+        .social-links button,
+        .carousel-btn,
+        .tab-button {
+            min-width: 44px;
+            min-height: 44px;
+        }
+        
+        /* Improve focus visibility for accessibility */
+        button:focus,
+        input:focus,
+        textarea:focus,
+        .nav-link:focus {
+            outline: 2px solid #00ccff;
+            outline-offset: 2px;
+        }
+    }
+    
+    /* ===== END MOBILE RESPONSIVE STYLES ===== */
+    </style>
+        
+    </style>
+</head>
+<body>
+    <!-- Advanced Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-text" id="loadingText">LOADING</div>
+            <div class="name-text" id="nameText">AMAL JYOTHI S</div>
+        </div>
+        <div class="scroll-hint" id="scrollHint">
+            <i class="fas fa-mouse"></i> Scroll or Click to Enter
+        </div>
+    </div>
+    <div class="main-content" id="mainContent">
+    <header>
+        <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <div ightclass="name">
+                <a class="navbar-brand" href="#" style="color:rgb(255, 255, 255)">Amal <span style="color:#00ccff">Jyothi S</span></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+            <div class="links">
+                <div class="links collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#home" >Home</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" href="#aboutme">About Me</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" href="#experience">Experience</a>
+                    </li>
+                    <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact Me</a>
+                    </li>
+                </ul>
+                </div>
+            </div>
+        </div>
+        </nav>
+    </header>
+
+        <!-- Hero -->
+        <div class="hero" id="home">
+            <!-- Floating triangles -->
+            <div class="hero-triangle hero-triangle-1"></div>
+            <div class="hero-triangle hero-triangle-2"></div>
+            <div class="hero-triangle hero-triangle-3"></div>
+            <div class="hero-triangle hero-triangle-4"></div>
+            <div class="hero-triangle hero-triangle-5"></div>
+            <div class="hero-triangle hero-triangle-6"></div>
+            
+            <div class="profile-image slide-in-left">
+                <img src="images/HeroProfile.png" alt="Profile Image" class="rounded-circle img-fluid img">
+            </div>
+            
+            <div class="hero-text slide-in-right">
+                <h1>Amal Jyothi S</h1>
+                <h2>I am a <span class="typewriter-text" style="color:yellow"></span></h2>
+                <p>I'm a passionate full-stack developer with expertise in Canva, Photoshop, Figma, JavaScript, 
+                    Python, C/C++, and web technologies. I specialize in building dynamic and accessible digital 
+                    experiences with a strong focus on UI/UX design. Currently, I'm working on innovative projects, 
+                    including a Project Idea Recommendation System and engaging game development in Unity. 
+                    Additionally, I have a keen interest in graphics design and music production.</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/amal-jyothi-s-a91b98317" target="_blank"><button><i class="fab fa-linkedin"></i></button></a>
+                    <a href="https://github.com/amaljyothis2003" target="_blank"><button><i class="fab fa-github"></i></button></a>
+                    <a href="#"><button><i class="fab fa-instagram"></i></button></a>
+                    <a href="https://wa.me/917034231762" target="_blank"><button><i class="fab fa-whatsapp"></i></button></a>
+                    <a href="mailto:amaljyothiofficial2003@gmail.com"><button><i class="fas fa-envelope"></i></button></a>
+                </div>    
+            </div>
+        </div>
+
+        <!-- about me -->
+
+        <div class="about-container fade-in" id="aboutme">
+            <div class="about">
+                <h1 class="fade-in-down delay-200" style="color: #ffffff;">About <span style="color: #00ccff;">Me</span></h1>
+                <p class="fade-in-up delay-400" style="color: #ffffff;">Hello! I'm Amal Jyothi S, a full-stack developer, designer, and tech enthusiast passionate about building interactive and user-centric web applications. My journey in development started with a strong foundation in programming, design, and problem-solving.
+                <br><br>I specialize in web development, UI/UX design, and software engineering, blending creativity with technical expertise. My approach is driven by innovation, accessibility, and performance to craft seamless digital experiences.
+                <br><br>Here are some technologies I've been working with recently:</p>
+                
+                <div class="skills scale-in delay-600">
+                    <ul style="color: #ffffff;">
+                        <li class="stagger-animation">JavaScript</li>
+                        <li class="stagger-animation">Python</li>
+                        <li class="stagger-animation">C/C++</li>
+                        <li class="stagger-animation">HTML/CSS</li>
+                        <li class="stagger-animation">React.js</li>
+                        <li class="stagger-animation">Node.js</li>
+                        <li class="stagger-animation">Unity</li>
+                        <li class="stagger-animation">Photoshop</li>
+                        <li class="stagger-animation">Figma</li> 
+                        <li class="stagger-animation">Canva</li>
+                    </ul>   
+                </div>
+
+            </div>
+
+            <div class="about-image scale-in delay-800">
+                <img src="images/aboutProfile.png" alt="About Image" class="rounded-circle img-fluid img">
+            </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="projects fade-in" id="projects">
+            <!-- Floating triangles for projects -->
+            <div class="projects-triangle projects-triangle-1"></div>
+            <div class="projects-triangle projects-triangle-2"></div>
+            <div class="projects-triangle projects-triangle-3"></div>
+            <div class="projects-triangle projects-triangle-4"></div>
+            <div class="projects-triangle projects-triangle-5"></div>
+            <div class="projects-triangle projects-triangle-6"></div>
+            
+            <h1 class="fade-in-down delay-200">My <span style="color:#00ccff">Projects</span></h1>
+            <p class="fade-in-up delay-400">Explore my work across different domains:</p>
+            
+            <!-- New Layout: Vertical Tabs + Carousel -->
+            <div class="project-main-container fade-in-up delay-600">
+                <!-- Left Sidebar - Vertical Tabs -->
+                <div class="project-sidebar">
+                    <div class="vertical-tab active" data-category="it" data-target="it-projects">
+                        <div class="tab-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="tab-content">
+                            <h3>IT Development</h3>
+                            <p>Web apps, software solutions & technical projects</p>
+                        </div>
+                        <div class="tab-glow"></div>
+                    </div>
+                    
+                    <div class="vertical-tab" data-category="design" data-target="design-projects">
+                        <div class="tab-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div class="tab-content">
+                            <h3>Graphic Design</h3>
+                            <p>Visual identity, UI/UX & creative designs</p>
+                        </div>
+                        <div class="tab-glow"></div>
+                    </div>
+                    
+                    <div class="vertical-tab" data-category="music" data-target="music-projects">
+                        <div class="tab-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <div class="tab-content">
+                            <h3>Music Production</h3>
+                            <p>Audio composition, soundtracks & recordings</p>
+                        </div>
+                        <div class="tab-glow"></div>
+                    </div>
+                </div>
+                
+                <!-- Right Side - Project Carousel -->
+                <div class="project-carousel-container">
+                    <!-- Carousel Controls -->
+                    <div class="carousel-header">
+                        <div class="carousel-title">
+                            <span id="active-category-title">IT Development</span>
+                            <span class="project-count">(<span id="project-count">5</span> Projects)</span>
+                        </div>
+                        <div class="carousel-controls">
+                            <button class="carousel-btn" id="prev-btn">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="carousel-btn" id="next-btn">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Carousel Content -->
+                    <div class="project-carousel" id="project-carousel">
+                        <div class="carousel-track" id="carousel-track">
+                            <!-- Dynamic project cards will be inserted here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Carousel Indicators -->
+                    <div class="carousel-indicators" id="carousel-indicators">
+                        <!-- Dynamic indicators will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Work Experience Section -->
+        <div class="experience-container fade-in" id="experience">
+            <!-- Floating triangles for experience -->
+            <div class="experience-triangle experience-triangle-1"></div>
+            <div class="experience-triangle experience-triangle-2"></div>
+            <div class="experience-triangle experience-triangle-3"></div>
+            <div class="experience-triangle experience-triangle-4"></div>
+            <div class="experience-triangle experience-triangle-5"></div>
+            <div class="experience-triangle experience-triangle-6"></div>
+            <div class="experience-triangle experience-triangle-7"></div>
+            <div class="experience-triangle experience-triangle-8"></div>
+            
+            <h1 class="fade-in-down delay-200">Work <span style="color:#00ccff">Experience</span></h1>
+            <p class="fade-in-up delay-400">My professional journey and key roles</p>
+            
+            <!-- Experience Timeline -->
+            <div class="experience-timeline fade-in-up delay-600">
+                
+                <!-- Experience Item 1 -->
+                <div class="timeline-item fade-in-left delay-200">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="experience-card">
+                            <div class="experience-header">
+                                <h3>Design and Graphics Head – Gateways 2025</h3>
+                                <span class="experience-year">2025</span>
+                            </div>
+                            <div class="experience-details">
+                                <p class="experience-company">Christ (Deemed to be University)</p>
+                                <p class="experience-location">Bangalore, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="timeline-item fade-in-right delay-400">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="experience-card">
+                            <div class="experience-header">
+                                <h3>Design and Graphics Head – Revelations 2025</h3>
+                                <span class="experience-year">2025</span>
+                            </div>
+                            <div class="experience-details">
+                                <p class="experience-company">Christ (Deemed to be University)</p>
+                                <p class="experience-location">Bangalore, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="timeline-item fade-in-left delay-600">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="experience-card">
+                            <div class="experience-header">
+                                <h3>Online Teaching Assistant Intern</h3>
+                                <span class="experience-year">2025</span>
+                            </div>
+                            <div class="experience-details">
+                                <p class="experience-company">Christ (Deemed to be University)</p>
+                                <p class="experience-location">Bangalore, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 4 -->
+                <div class="timeline-item fade-in-right delay-800">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="experience-card">
+                            <div class="experience-header">
+                                <h3>Design and Graphics Head – Gateways 2024</h3>
+                                <span class="experience-year">2024</span>
+                            </div>
+                            <div class="experience-details">
+                                <p class="experience-company">Christ (Deemed to be University)</p>
+                                <p class="experience-location">Bangalore, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 5 -->
+                <div class="timeline-item fade-in-left delay-1000">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="experience-card">
+                            <div class="experience-header">
+                                <h3>Department and NSS Designer</h3>
+                                <span class="experience-year">2021-2024</span>
+                            </div>
+                            <div class="experience-details">
+                                <p class="experience-company">MAMO College, Manassery</p>
+                                <p class="experience-location">Kerala, India</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-container fade-in" id="contact">
+            <!-- Floating triangles for contact -->
+            <div class="contact-triangle contact-triangle-1"></div>
+            <div class="contact-triangle contact-triangle-2"></div>
+            <div class="contact-triangle contact-triangle-3"></div>
+            <div class="contact-triangle contact-triangle-4"></div>
+            <div class="contact-triangle contact-triangle-5"></div>
+            <div class="contact-triangle contact-triangle-6"></div>
+            
+            <div class="contact-content scale-in">
+                <h1 class="fade-in-down delay-200" style="color: #ffffff;">Contact <span style="color:#00ccff">Me</span></h1>
+                <p class="fade-in-up delay-300" style="color: #b0c4de; font-size: 1.2rem; text-align: center; margin-bottom: 30px;">
+                    Fill out the form below or else mail me on 
+                    <a href="mailto:amaljyothiofficial2003@gmail.com" style="color: #00ccff; text-decoration: none; font-weight: 600; text-shadow: 0 0 5px rgba(0, 204, 255, 0.5);">
+                        amaljyothiofficial2003@gmail.com
+                    </a>
+                </p>
+                <form>
+                    <div class="mb-3 fade-in-up delay-400">
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="mb-3 fade-in-up delay-500">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="mb-3 fade-in-up delay-600">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" rows="5" placeholder="Type your message here..." required></textarea>
+                    </div>
+                    <div class="text-center fade-in-up delay-700">
+                        <button type="submit" class="btn btn-primary" style="background-color:#00ccff; border-color:#00ccff; color:#000; padding: 12px 30px; font-weight: bold; border-radius: 8px; transition: all 0.3s ease;">Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div>
+                &copy; 2024 Amal Jyothi S. All rights reserved.
+                <br>
+                <a href="#home">Home</a> |
+                <a href="#aboutme">About</a> |
+                <a href="#projects">Projects</a> |
+                <a href="#contact">Contact</a>
+            </div>
+        </footer>
+
+        <!-- Scroll progress indicator -->
+        <div class="scroll-progress">
+            <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+        </div>
+
+        <!-- Section navigation indicator -->
+        <div class="section-indicator">
+            <div class="section-dot" data-section="Home" data-target="home"></div>
+            <div class="section-dot" data-section="About" data-target="aboutme"></div>
+            <div class="section-dot" data-section="Projects" data-target="projects"></div>
+            <div class="section-dot" data-section="Contact" data-target="contact"></div>
+        </div>
+
+        <!-- Scroll to top button -->
+        <button class="scroll-to-top" id="scrollToTop">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+</body>
+    <script>
+    const phrases = [
+        "Web Developer",
+        "UI/UX Designer",
+        "Graphic Designer",
+        "Content Creator"
+    ];
+
+    const textEl = document.querySelector(".typewriter-text");
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function type() {
+        const currentPhrase = phrases[phraseIndex];
+        const currentText = currentPhrase.substring(0, charIndex);
+
+        textEl.textContent = currentText;
+
+        if (!isDeleting) {
+            if (charIndex < currentPhrase.length) {
+                charIndex++;
+                setTimeout(type, 100);
+            } else {
+                isDeleting = true;
+                setTimeout(type, 2000); // hold text for 2 seconds
+            }
+        } else {
+            if (charIndex > 0) {
+                charIndex--;
+                setTimeout(type, 50);
+            } else {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                setTimeout(type, 500);
+            }
+        }
+    }
+
+    // Advanced Loading Animation
+    let loadingComplete = false;
+    let nameShown = false;
+    let portfolioRevealed = false;
+
+    document.addEventListener("DOMContentLoaded", () => {
+        initAdvancedLoading();
+    });
+
+    function initAdvancedLoading() {
+        const loadingScreen = document.getElementById('loadingScreen');
+        const loadingText = document.getElementById('loadingText');
+        const nameText = document.getElementById('nameText');
+        const scrollHint = document.getElementById('scrollHint');
+        const mainContent = document.getElementById('mainContent');
+
+        // Phase 1: Show LOADING animation for 3 seconds
+        setTimeout(() => {
+            // Phase 2: Transition to name
+            loadingScreen.classList.add('phase-2');
+            nameText.classList.add('show');
+            loadingComplete = true;
+            
+            setTimeout(() => {
+                nameShown = true;
+                scrollHint.classList.add('show');
+                setupScrollHandler(loadingScreen, nameText, mainContent);
+            }, 1000);
+        }, 3000);
+    }
+
+    function setupScrollHandler(loadingScreen, nameText, mainContent) {
+        let scrollHandler = function(e) {
+            if (!portfolioRevealed && nameShown) {
+                e.preventDefault();
+                
+                // Start zoom out animation
+                nameText.classList.add('zoom-out');
+                
+                setTimeout(() => {
+                    loadingScreen.classList.add('fade-out');
+                    mainContent.classList.add('show');
+                    portfolioRevealed = true;
+                    
+                    // Remove scroll handler and initialize main app
+                    window.removeEventListener('wheel', scrollHandler);
+                    window.removeEventListener('touchmove', scrollHandler);
+                    
+                    setTimeout(() => {
+                        loadingScreen.style.display = 'none';
+                        initMainApp();
+                    }, 2000);
+                }, 500);
+            }
+        };
+
+        window.addEventListener('wheel', scrollHandler, { passive: false });
+        window.addEventListener('touchmove', scrollHandler, { passive: false });
+        
+        // Also allow click/tap to proceed
+        loadingScreen.addEventListener('click', scrollHandler);
+    }
+
+    function initMainApp() {
+        // Initialize typewriter effect
+        type();
+        
+        // Initialize other features
+        initScrollAnimations();
+        initScrollToTop();
+        initParallaxEffects();
+        initProjectTabs();
+        initContactForm();
+    }
+
+    // Scroll animations
+    function initScrollAnimations() {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        // Add smooth parallax scrolling for background elements
+        let ticking = false;
+        function updateParallax() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero::after, .about-container::after, .projects::after, .contact-container::after');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.5 + (index * 0.1);
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+            
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateParallax);
+                ticking = true;
+            }
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Handle staggered animations for child elements
+                    const staggerChildren = entry.target.querySelectorAll('.stagger-animation');
+                    staggerChildren.forEach((child, index) => {
+                        setTimeout(() => {
+                            child.classList.add('visible');
+                        }, index * 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements with animation classes
+        const animationClasses = [
+            '.fade-in', '.slide-in-left', '.slide-in-right', '.fade-in-up', 
+            '.fade-in-down', '.scale-in', '.rotate-in', '.slide-in-up', 
+            '.zoom-in', '.flip-in', '.stagger-animation'
+        ];
+        
+        document.querySelectorAll(animationClasses.join(', ')).forEach(el => {
+            observer.observe(el);
+        });
+    }
+
+    // Scroll progress and section indicators
+    function initScrollIndicators() {
+        const scrollProgressBar = document.getElementById('scrollProgressBar');
+        const sectionDots = document.querySelectorAll('.section-dot');
+        const sections = ['home', 'aboutme', 'projects', 'contact'];
+        
+        window.addEventListener('scroll', () => {
+            // Update progress bar
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            scrollProgressBar.style.width = Math.min(scrollPercent, 100) + '%';
+            
+            // Update active section indicator
+            const currentSection = getCurrentSection();
+            sectionDots.forEach((dot, index) => {
+                if (sections[index] === currentSection) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        });
+        
+        // Add click handlers for section dots
+        sectionDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const target = dot.getAttribute('data-target');
+                const targetElement = document.getElementById(target);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    }
+
+    function getCurrentSection() {
+        const sections = ['home', 'aboutme', 'projects', 'contact'];
+        const scrollPosition = window.pageYOffset + window.innerHeight / 2;
+        
+        for (let i = sections.length - 1; i >= 0; i--) {
+            const element = document.getElementById(sections[i]);
+            if (element && element.offsetTop <= scrollPosition) {
+                return sections[i];
+            }
+        }
+        return 'home';
+    }
+
+    // Scroll to top functionality
+    function initScrollToTop() {
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
+
+    // Parallax scrolling effects
+    function initParallaxEffects() {
+        const hero = document.querySelector('.hero');
+        const profileImage = document.querySelector('.profile-image img');
+        const aboutImage = document.querySelector('.about-image img');
+        
+        // Scroll parallax (only for hero section)
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            const imageRate = scrolled * 0.3;
+            
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${rate}px)`;
+            }
+            
+            if (profileImage && scrolled < window.innerHeight) {
+                profileImage.style.transform = `translateY(${imageRate}px) scale(${1 + scrolled * 0.0001})`;
+            }
+        });
+
+        // Mouse tracking effect
+        hero.addEventListener('mousemove', (e) => {
+            const rect = hero.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / centerY * 5;
+            const rotateY = (centerX - x) / centerX * 5;
+            
+            if (profileImage) {
+                profileImage.style.transform += ` rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            }
+        });
+
+        hero.addEventListener('mouseleave', () => {
+            if (profileImage) {
+                profileImage.style.transform = profileImage.style.transform.replace(/rotateX\([^)]*\)/g, '').replace(/rotateY\([^)]*\)/g, '');
+            }
+        });
+
+        // About section mouse tracking
+        const aboutContainer = document.querySelector('.about-container');
+        if (aboutContainer && aboutImage) {
+            aboutContainer.addEventListener('mousemove', (e) => {
+                const rect = aboutContainer.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / centerY * 3;
+                const rotateY = (centerX - x) / centerX * 3;
+                
+                aboutImage.style.transform += ` rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            aboutContainer.addEventListener('mouseleave', () => {
+                aboutImage.style.transform = aboutImage.style.transform.replace(/rotateX\([^)]*\)/g, '').replace(/rotateY\([^)]*\)/g, '');
+            });
+        }
+    }
+
+
+    // Projects data - will be called after main app initializes
+    // Initialize Project Tabs
+    function initProjectTabs() {
+        const verticalTabs = document.querySelectorAll('.vertical-tab');
+        let currentIndex = 0;
+        let currentProjects = [];
+        
+        // Add click handlers to vertical tabs
+        verticalTabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                const category = tab.getAttribute('data-category');
+                
+                // Remove active class from all tabs
+                verticalTabs.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Load projects for selected category
+                loadCategoryProjects(category);
+                
+                // Update carousel title
+                updateCarouselTitle(category);
+            });
+        });
+        
+        // Initialize carousel controls
+        initCarouselControls();
+        
+        // Initialize mobile navigation and enhancements
+        initMobileNavigation();
+        
+        // Load IT projects by default (active tab)
+        loadCategoryProjects('it');
+        updateCarouselTitle('it');
+    }
+
+    function initCarouselControls() {
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        
+        prevBtn.addEventListener('click', () => {
+            moveCarousel(-1);
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            moveCarousel(1);
+        });
+        
+        // Add touch/swipe support for mobile devices
+        initTouchSupport();
+    }
+    
+    // Touch/Swipe Support for Carousel
+    function initTouchSupport() {
+        const carousel = document.getElementById('carousel-track');
+        if (!carousel) return;
+        
+        let startX = 0;
+        let startY = 0;
+        let endX = 0;
+        let endY = 0;
+        let isSwipeGesture = false;
+        const minSwipeDistance = 50; // Minimum distance for a swipe
+        const maxVerticalMovement = 100; // Maximum vertical movement to still be considered horizontal swipe
+        
+        carousel.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            isSwipeGesture = true;
+        }, { passive: true });
+        
+        carousel.addEventListener('touchmove', (e) => {
+            if (!isSwipeGesture) return;
+            
+            endX = e.touches[0].clientX;
+            endY = e.touches[0].clientY;
+            
+            // Check if this is primarily a horizontal gesture
+            const horizontalDistance = Math.abs(endX - startX);
+            const verticalDistance = Math.abs(endY - startY);
+            
+            if (horizontalDistance > minSwipeDistance && verticalDistance < maxVerticalMovement) {
+                // Prevent default scroll behavior for horizontal swipes
+                e.preventDefault();
+            }
+        }, { passive: false });
+        
+        carousel.addEventListener('touchend', (e) => {
+            if (!isSwipeGesture) return;
+            
+            const horizontalDistance = Math.abs(endX - startX);
+            const verticalDistance = Math.abs(endY - startY);
+            
+            // Only process as swipe if horizontal movement is significant and vertical is minimal
+            if (horizontalDistance > minSwipeDistance && verticalDistance < maxVerticalMovement) {
+                if (endX < startX) {
+                    // Swipe left - next project
+                    moveCarousel(1);
+                } else {
+                    // Swipe right - previous project
+                    moveCarousel(-1);
+                }
+            }
+            
+            isSwipeGesture = false;
+        }, { passive: true });
+    }
+    
+    // Enhanced mobile navigation
+    function initMobileNavigation() {
+        // Close mobile menu when clicking nav links
+        const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+        const navbarCollapse = document.querySelector('.navbar-collapse');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navbarCollapse.classList.contains('show')) {
+                    // Use Bootstrap's collapse method if available
+                    const bsCollapse = new bootstrap.Collapse(navbarCollapse, {
+                        toggle: false
+                    });
+                    bsCollapse.hide();
+                }
+            });
+        });
+        
+        // Improve touch targets for mobile
+        const socialButtons = document.querySelectorAll('.social-links button');
+        socialButtons.forEach(button => {
+            button.style.minWidth = '44px';
+            button.style.minHeight = '44px';
+        });
+        
+        // Add mobile-friendly focus styles
+        const focusableElements = document.querySelectorAll('button, input, textarea, .nav-link, .tab-button');
+        focusableElements.forEach(element => {
+            element.addEventListener('focus', (e) => {
+                e.target.style.outline = '2px solid #00ccff';
+                e.target.style.outlineOffset = '2px';
+            });
+            
+            element.addEventListener('blur', (e) => {
+                e.target.style.outline = '';
+                e.target.style.outlineOffset = '';
+            });
+        });
+    }
+
+    let carouselIndex = 0;
+    let carouselProjects = [];
+
+    function moveCarousel(direction) {
+        const track = document.getElementById('carousel-track');
+        const cardWidth = 325; // 300px + 25px gap
+        const maxIndex = Math.max(0, carouselProjects.length - Math.floor(track.parentElement.offsetWidth / cardWidth));
+        
+        carouselIndex += direction;
+        carouselIndex = Math.max(0, Math.min(carouselIndex, maxIndex));
+        
+        const translateX = -carouselIndex * cardWidth;
+        track.style.transform = `translateX(${translateX}px)`;
+        
+        // Update buttons state
+        document.getElementById('prev-btn').disabled = carouselIndex === 0;
+        document.getElementById('next-btn').disabled = carouselIndex >= maxIndex;
+        
+        // Update indicators
+        updateIndicators();
+    }
+
+    function updateIndicators() {
+        const indicatorsContainer = document.getElementById('carousel-indicators');
+        const indicators = indicatorsContainer.querySelectorAll('.indicator');
+        
+        indicators.forEach((indicator, index) => {
+            indicator.classList.toggle('active', index === carouselIndex);
+        });
+    }
+
+    function updateCarouselTitle(category) {
+        const titleElement = document.getElementById('active-category-title');
+        const titles = {
+            'it': 'IT Development',
+            'design': 'Graphic Design', 
+            'music': 'Music Production'
+        };
+        titleElement.textContent = titles[category] || category;
+    }
+
+    function loadCategoryProjects(category) {
+        // Map category names to correct JSON filenames
+        const fileMap = {
+            'it': 'IT.json',
+            'design': 'Design.json',
+            'music': 'Music.json'
+        };
+        const jsonFile = fileMap[category] || `${category}.json`;
+        const containerId = `${category}-portfolio-cards`;
+        
+        fetch(jsonFile)
+            .then(response => response.json())
+            .then(data => {
+                createCategoryCards(data, containerId, category);
+            })
+            .catch(error => {
+                console.log(`Loading fallback data for ${category}`);
+                createCategoryCards(getFallbackData(category), containerId, category);
+            });
+    }
+
+    function createCategoryCards(data, containerId, category) {
+        const track = document.getElementById('carousel-track');
+        const projectCountElement = document.getElementById('project-count');
+        
+        if (!track) return;
+        
+        const projects = data.projects || data.portfolio || [];
+        carouselProjects = projects;
+        
+        // Update project count
+        if (projectCountElement) {
+            projectCountElement.textContent = projects.length;
+        }
+        
+        let html = '';
+        
+        projects.forEach((item, index) => {
+            // Check if it's a design project with Canva thumbnail
+            const isDesignProject = category === 'design' && item.links?.thumbnail;
+            const isMusicProject = category === 'music' && item.links?.youtube;
+            
+            let mediaHtml = '';
+            
+            if (isDesignProject) {
+                mediaHtml = `<div class="project-thumbnail">
+                    <iframe src="${item.links.thumbnail}" 
+                            style="width: 100%; height: 200px; border: none; border-radius: 8px; margin-bottom: 15px;"
+                            frameborder="0" allowfullscreen>
+                    </iframe>
+                </div>`;
+            } else if (isMusicProject) {
+                mediaHtml = `<div class="project-video">
+                    <iframe src="${item.links.youtube}" 
+                            style="width: 100%; height: 200px; border: none; border-radius: 8px; margin-bottom: 15px;"
+                            frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen>
+                    </iframe>
+                </div>`;
+            }
+            
+            html += `
+                <div class="carousel-project-card">
+                    ${mediaHtml}
+                    <h5>${item.title}</h5>
+                    <p>${item.description}</p>
+                    <div class="mb-3">
+                        ${(item.technologies || []).map(tech => 
+                            `<span class="badge" style="background: linear-gradient(45deg, #00ccff, #00fff7); color: #000; margin-right: 5px; margin-bottom: 5px; font-size: 0.8rem;">${tech}</span>`
+                        ).join('')}
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        ${item.links?.website ? 
+                            `<a href="${item.links.website}" class="btn btn-sm" style="background: #00ccff; color: #000; border: none; font-size: 0.8rem;" target="_blank">
+                                <i class="fas fa-external-link-alt me-1"></i>${isDesignProject ? 'View Design' : isMusicProject ? 'Watch on YouTube' : 'Website'}
+                            </a>` : ''}
+                        ${item.links?.github ? 
+                            `<a href="${item.links.github}" class="btn btn-outline-light btn-sm" style="font-size: 0.8rem;" target="_blank">
+                                <i class="fab fa-github me-1"></i>GitHub
+                            </a>` : ''}
+                        ${item.links?.download ? 
+                            `<a href="${item.links.download}" class="btn btn-outline-info btn-sm" style="font-size: 0.8rem;" target="_blank">
+                                <i class="fas fa-download me-1"></i>Download
+                            </a>` : ''}
+                    </div>
+                </div>
+            `;
+        });
+        
+        track.innerHTML = html;
+        
+        // Reset carousel position
+        carouselIndex = 0;
+        track.style.transform = 'translateX(0px)';
+        
+        // Update navigation buttons
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const cardWidth = 325;
+        const maxIndex = Math.max(0, projects.length - Math.floor(track.parentElement.offsetWidth / cardWidth));
+        
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = maxIndex === 0;
+        
+        // Create indicators
+        createCarouselIndicators(projects.length);
+    }
+
+    function createCarouselIndicators(count) {
+        const indicatorsContainer = document.getElementById('carousel-indicators');
+        if (!indicatorsContainer) return;
+        
+        let html = '';
+        const cardWidth = 325;
+        const visibleCards = Math.floor(document.getElementById('carousel-track').parentElement.offsetWidth / cardWidth);
+        const indicatorCount = Math.max(1, Math.ceil(count / visibleCards));
+        
+        for (let i = 0; i < indicatorCount; i++) {
+            html += `<div class="indicator ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>`;
+        }
+        
+        indicatorsContainer.innerHTML = html;
+    }
+
+    function goToSlide(index) {
+        const track = document.getElementById('carousel-track');
+        const cardWidth = 325;
+        
+        carouselIndex = index;
+        const translateX = -carouselIndex * cardWidth;
+        track.style.transform = `translateX(${translateX}px)`;
+        
+        // Update buttons and indicators
+        const maxIndex = Math.max(0, carouselProjects.length - Math.floor(track.parentElement.offsetWidth / cardWidth));
+        document.getElementById('prev-btn').disabled = carouselIndex === 0;
+        document.getElementById('next-btn').disabled = carouselIndex >= maxIndex;
+        
+        updateIndicators();
+    }
+
+    function getFallbackData(category) {
+        const fallbackData = {
+            'it': {
+                projects: [
+                    {
+                        title: "Portfolio Website",
+                        description: "Modern responsive portfolio website built with HTML, CSS, and JavaScript featuring neon animations and scroll effects.",
+                        technologies: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+                        links: {
+                            website: "#",
+                            github: "#"
+                        }
+                    },
+                    {
+                        title: "Task Management App",
+                        description: "Full-stack web application for project and task management with real-time updates.",
+                        technologies: ["React", "Node.js", "MongoDB", "Socket.io"],
+                        links: {
+                            website: "#",
+                            github: "#"
+                        }
+                    }
+                ]
+            },
+            'design': {
+                projects: [
+                    {
+                        title: "Brand Identity Design",
+                        description: "Complete brand identity package including logo, color palette, and brand guidelines.",
+                        technologies: ["Photoshop", "Illustrator", "Figma"],
+                        links: {
+                            website: "#"
+                        }
+                    }
+                ]
+            },
+            'music': {
+                projects: [
+                    {
+                        title: "Electronic Music Production",
+                        description: "Original electronic music tracks produced using modern DAW software.",
+                        technologies: ["Ableton Live", "Synthesizers", "Audio Engineering"],
+                        links: {
+                            website: "#"
+                        }
+                    }
+                ]
+            }
+        };
+        
+        return fallbackData[category] || { projects: [] };
+    }
+
+    // Legacy function for backward compatibility
+    function loadProjects() {
+        // This function is now handled by initProjectTabs
+        initProjectTabs();
+    }
+
+    function initContactForm() {
+        const contactForm = document.querySelector("#contact form");
+        if (contactForm) {
+            contactForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                const name = document.getElementById("name").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const message = document.getElementById("message").value.trim();
+
+                if (!name || !email || !message) {
+                    showErrorMessage("Please fill in all fields.");
+                    return;
+                }
+
+                // Simple email validation
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailPattern.test(email)) {
+                    showErrorMessage("Please enter a valid email address.");
+                    return;
+                }
+
+                // Create email body with user's information
+                const emailBody = `Hello,
+
+I would like to connect with you.
+
+Name: ${name}
+Email: ${email}
+
+Message:
+${message}
+
+Best regards,
+${name}`;
+
+                // Create mailto link
+                const recipient = "amaljyothiofficial2003@gmail.com";
+                const subject = "Connection request";
+                const mailtoLink = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+
+                // Open email client
+                window.location.href = mailtoLink;
+
+                // Show success message and redirect back after a delay
+                showSuccessMessage(name);
+                
+                // Reset form
+                this.reset();
+            });
+        }
+    }
+
+    function showErrorMessage(message) {
+        // Create error notification
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'alert alert-danger position-fixed';
+        errorDiv.style.cssText = `
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.9), rgba(220, 20, 60, 0.8));
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+            border: 1px solid rgba(255, 107, 107, 0.6);
+            backdrop-filter: blur(10px);
+            animation: slideInRight 0.5s ease-out;
+        `;
+        errorDiv.innerHTML = `
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            ${message}
+        `;
+        
+        document.body.appendChild(errorDiv);
+        
+        // Remove after 4 seconds
+        setTimeout(() => {
+            errorDiv.style.animation = 'slideOutRight 0.5s ease-in forwards';
+            setTimeout(() => errorDiv.remove(), 500);
+        }, 4000);
+    }
+
+    function showSuccessMessage(name) {
+        // Create success notification
+        const successDiv = document.createElement('div');
+        successDiv.className = 'alert alert-success position-fixed';
+        successDiv.style.cssText = `
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            background: linear-gradient(135deg, rgba(0, 204, 255, 0.9), rgba(0, 255, 247, 0.8));
+            color: white;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 204, 255, 0.5);
+            border: 1px solid rgba(0, 204, 255, 0.6);
+            backdrop-filter: blur(15px);
+            text-align: center;
+            min-width: 350px;
+            animation: successPulse 0.6s ease-out;
+        `;
+        successDiv.innerHTML = `
+            <i class="fas fa-check-circle" style="font-size: 3rem; margin-bottom: 15px; color: #00fff7;"></i>
+            <h4 style="margin-bottom: 10px; color: white;">Email Client Opened!</h4>
+            <p style="margin-bottom: 15px; opacity: 0.9;">
+                Thank you, ${name}! Your email client should now open with your message pre-filled.
+            </p>
+            <p style="font-size: 0.9rem; opacity: 0.8;">
+                Redirecting back to portfolio in <span id="countdown">5</span> seconds...
+            </p>
+        `;
+        
+        document.body.appendChild(successDiv);
+        
+        // Countdown timer
+        let seconds = 5;
+        const countdownElement = successDiv.querySelector('#countdown');
+        const countdown = setInterval(() => {
+            seconds--;
+            if (countdownElement) {
+                countdownElement.textContent = seconds;
+            }
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                successDiv.style.animation = 'fadeOut 0.5s ease-in forwards';
+                setTimeout(() => {
+                    successDiv.remove();
+                    // Scroll back to top of portfolio
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 500);
+            }
+        }, 1000);
+        
+        // Allow manual close
+        successDiv.addEventListener('click', () => {
+            clearInterval(countdown);
+            successDiv.style.animation = 'fadeOut 0.5s ease-in forwards';
+            setTimeout(() => {
+                successDiv.remove();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 500);
+        });
+    }
+</script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</html>
