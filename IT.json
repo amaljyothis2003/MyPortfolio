@@ -7,7 +7,7 @@
       "description": "Developed a full-stack MERN website with Home, About, and API-driven Library Section. Implemented secure login/signup for students, faculty, and candidates. Added geolocation-based features for enhanced accessibility and dynamic content.",
       "technologies": ["ReactJS", "Express", "NodeJS", "MongoDB"],
       "links": {
-        "website": "https://2447206amaljyothi.github.io/WSD-LAB-EXERCISE/main.html",
+        "website": "https://amals-college-website.netlify.app/",
         "github": "#"
       }
     },
@@ -29,8 +29,8 @@
       "description": "Created a working multi-vendor e-commerce system with separate services. Built role-based dashboards for buyers, sellers, and admins with dynamic React UI. Orchestrated all services with Docker Compose. Implemented REST API communication between microservices.",
       "technologies": ["React", "Express", "NodeJS", "MongoDB", "Docker"],
       "links": {
-        "website": "#",
-        "github": "#"
+        "website": "https://multi-vend.vercel.app/",
+        "github": "https://github.com/amaljyothis2003/MultiVend.git"
       }
     },
     {
@@ -51,8 +51,8 @@
       "description": "A 2D survival game where players navigate a syringe-like rocket to avoid viruses using smooth physics-based controls. Developed in Unity & C# with real-time scoring and animations.",
       "technologies": ["Unity", "C#"],
       "links": {
-        "website": "#",
-        "github": "#"
+        "website": "https://phoenix-games-since-2024.itch.io/stay-safe",
+        "github": "https://github.com/amaljyothis2003/Stay-Safe-Game-Dev.git"
       }
     }
   ]
